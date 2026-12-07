@@ -8,7 +8,7 @@ import { footer } from "@/content/home";
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-gradient-to-br from-electric via-navy to-deep text-white">
+    <footer className="relative isolate overflow-hidden bg-gradient-to-br from-electric via-navy to-deep text-white">
 
       <FooterCta />
 

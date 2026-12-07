@@ -100,7 +100,13 @@ export function SplitHeading({
     x.to = run / total;
   }
   const onDark = (gradient ? className : accentClassName).includes("text-sky");
-  const gradientCss = onDark
+  const onMid = (gradient ? className : accentClassName).includes("text-white");
+  const onBlue = (gradient ? className : accentClassName).includes("text-navy");
+  const gradientCss = onBlue
+    ? "linear-gradient(90deg,#000a3d 0%,#001780 50%,#0a3fc4 100%)"
+    : onMid
+    ? "linear-gradient(90deg,#ffffff 0%,#d6ebff 50%,#9fd0fa 100%)"
+    : onDark
     ? "linear-gradient(90deg,#3b82ff 0%,#6aa8f5 50%,#b5d9fb 100%)"
     : "linear-gradient(90deg,#001780 0%,#0165e8 55%,#4aa3f0 100%)";
 

@@ -1,9 +1,7 @@
 "use client";
 
-// Services as an orbit: an animated dot-mesh sphere in the centre, a dashed ring around it and one
+// Services as an orbit: an animated network globe in the centre, a dashed ring around it and one
 // numbered node per service on the ring. Hover / focus / tap a node to read that service below.
-// The sphere is a canvas port of the supplied "Animated Dot Mesh" (public/index.html), recoloured
-// for the dark section.
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -11,8 +9,12 @@ import { AnimatePresence, motion } from "motion/react";
 
 type Item = { title: string; description: string; href: string };
 
-/** Animated dot-mesh sphere. Transparent background so it sits on any dark section. */
-function DotSphere() {
+/**
+ * Animated network globe: nodes spread over a sphere, joined to their nearest neighbours, slowly
+ * rotating, with small data packets travelling along the links and hubs that pulse as they receive
+ * them (a "sync" feel). White on a transparent canvas so it sits on the blue section background.
+ */
+export function DotSphere() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -22,8 +24,9 @@ function DotSphere() {
     if (!ctx) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const N = 62; // density (original: 100). Lower = lighter on the CPU.
-    const morph = 0.28;
+    const COUNT = 110;
+    const LINKS = 3; // nearest neighbours per node
+    const PACKETS = 16;
     let W = 0;
     let H = 0;
     let t = 0;
@@ -31,24 +34,50 @@ function DotSphere() {
     let raf = 0;
     let visible = true;
 
-    // base unit-sphere directions on a lat/long grid
-    const list: number[] = [];
-    for (let i = 1; i < N; i++) {
-      const phi = (Math.PI * i) / N;
-      const sp = Math.sin(phi);
-      const cp = Math.cos(phi);
-      const n = Math.max(8, Math.round(N * 2 * sp));
-      for (let j = 0; j < n; j++) {
-        const th = (2 * Math.PI * j) / n;
-        list.push(sp * Math.cos(th), cp, sp * Math.sin(th));
+    // Fibonacci sphere: evenly spread unit vectors
+    const pts: [number, number, number][] = [];
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < COUNT; i++) {
+      const y = 1 - (2 * (i + 0.5)) / COUNT;
+      const r = Math.sqrt(1 - y * y);
+      const th = golden * i;
+      pts.push([Math.cos(th) * r, y, Math.sin(th) * r]);
+    }
+
+    // links: each node to its nearest neighbours (deduplicated)
+    const seen = new Set<string>();
+    const edges: [number, number][] = [];
+    for (let i = 0; i < COUNT; i++) {
+      const d = pts
+        .map((q, j) => ({ j, d: (q[0] - pts[i][0]) ** 2 + (q[1] - pts[i][1]) ** 2 + (q[2] - pts[i][2]) ** 2 }))
+        .filter((x) => x.j !== i)
+        .sort((m, n) => m.d - n.d)
+        .slice(0, LINKS);
+      for (const { j } of d) {
+        const key = i < j ? `${i}-${j}` : `${j}-${i}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        edges.push([i, j]);
       }
     }
-    const dirs = new Float32Array(list);
-    const count = dirs.length / 3;
-    const px = new Float32Array(count);
-    const py = new Float32Array(count);
-    const pz = new Float32Array(count);
+    const hub = (i: number) => i % 9 === 0;
 
+    // data packets travelling along random links
+    const packets = Array.from({ length: PACKETS }, () => ({
+      e: Math.floor(Math.random() * edges.length),
+      p: Math.random(),
+      v: 0.25 + Math.random() * 0.35,
+      rev: Math.random() > 0.5,
+    }));
+    const pulse = new Float32Array(COUNT); // glow that decays after a packet lands on a node
+
+    const px = new Float32Array(COUNT);
+    const py = new Float32Array(COUNT);
+    const pz = new Float32Array(COUNT);
+
+    // Organic "breathing" of the surface (same flowing field the old dot sphere used): the globe
+    // swells and folds slowly instead of staying a rigid ball.
+    const morph = 0.24;
     const field = (x: number, y: number, z: number, tt: number) => {
       const a = Math.sin(2.1 * x + 1.3 * y + tt * 0.9) * Math.cos(1.7 * y - 1.9 * z + tt * 0.7);
       const b = Math.sin(3.2 * z + 2.4 * x - tt * 1.1 + a) * 0.6;
@@ -63,56 +92,97 @@ function DotSphere() {
       H = cv.height = Math.max(1, Math.round(r.height * dpr));
     };
 
+    const step = (dt: number) => {
+      for (let i = 0; i < COUNT; i++) pulse[i] = Math.max(0, pulse[i] - dt * 1.6);
+      for (const k of packets) {
+        k.p += k.v * dt;
+        if (k.p >= 1) {
+          pulse[k.rev ? edges[k.e][0] : edges[k.e][1]] = 1;
+          k.e = Math.floor(Math.random() * edges.length);
+          k.p = 0;
+          k.rev = Math.random() > 0.5;
+        }
+      }
+    };
+
     const draw = () => {
       ctx.clearRect(0, 0, W, H);
-      const S = Math.min(W, H) * 0.31;
-      const cx = W / 2;
-      const cy = H / 2;
-      const ry = t * 0.35;
+      const S = Math.min(W, H) * 0.38;
+      // gentle floating drift of the whole shape
+      const cx = W / 2 + Math.sin(t * 0.5) * S * 0.05;
+      const cy = H / 2 + Math.sin(t * 0.7 + 1) * S * 0.06;
+      const ry = t * 0.3;
       const rx = 0.35 + Math.sin(t * 0.23) * 0.2;
       const cyw = Math.cos(ry);
       const syw = Math.sin(ry);
       const cxw = Math.cos(rx);
       const sxw = Math.sin(rx);
 
-      let zmin = 9;
-      let zmax = -9;
-      for (let i = 0; i < count; i++) {
-        const x = dirs[3 * i];
-        const y = dirs[3 * i + 1];
-        const z = dirs[3 * i + 2];
-        const r = 1 + morph * field(x, y, z, t);
-        const X = x * r;
-        const Y = y * r;
-        const Z = z * r;
-        const X1 = X * cyw + Z * syw;
-        const Z1 = -X * syw + Z * cyw;
-        const Y2 = Y * cxw - Z1 * sxw;
-        const Z2 = Y * sxw + Z1 * cxw;
+      for (let i = 0; i < COUNT; i++) {
+        const [ux, uy, uz] = pts[i];
+        const m = 1 + morph * field(ux, uy, uz, t);
+        const x = ux * m;
+        const y = uy * m;
+        const z = uz * m;
+        const X1 = x * cyw + z * syw;
+        const Z1 = -x * syw + z * cyw;
+        const Y2 = y * cxw - Z1 * sxw;
+        const Z2 = y * sxw + Z1 * cxw;
         px[i] = cx + X1 * S;
         py[i] = cy + Y2 * S;
-        pz[i] = Z2;
-        if (Z2 < zmin) zmin = Z2;
-        if (Z2 > zmax) zmax = Z2;
+        pz[i] = Z2; // -1 (far) .. 1 (near)
       }
 
-      // bucket by depth: far points small / dim, near points larger / bright
-      const B = 6;
-      const base = Math.max(0.9, S * 0.0075);
-      for (let b = 0; b < B; b++) {
-        const k = b / (B - 1);
+      const base = Math.max(1, S * 0.012);
+
+      // links, three depth buckets so far links are fainter
+      ctx.lineWidth = Math.max(1, S * 0.004);
+      for (let b = 0; b < 3; b++) {
         ctx.beginPath();
-        const rad = base * (0.55 + 0.85 * k);
-        for (let i = 0; i < count; i++) {
-          const d = (pz[i] - zmin) / (zmax - zmin + 1e-6);
-          if (Math.min(B - 1, Math.floor(d * B)) !== b) continue;
-          ctx.moveTo(px[i] + rad, py[i]);
-          ctx.arc(px[i], py[i], rad, 0, 6.2832);
+        for (const [i, j] of edges) {
+          const d = (pz[i] + pz[j]) / 2;
+          if (Math.min(2, Math.floor(((d + 1) / 2) * 3)) !== b) continue;
+          ctx.moveTo(px[i], py[i]);
+          ctx.lineTo(px[j], py[j]);
         }
-        // Raya blues for a light background: far = pale, near = saturated electric
-        const hue = 222 - 6 * k;
-        const light = 62 - 16 * k;
-        ctx.fillStyle = `hsla(${hue},100%,${light}%,${0.3 + 0.7 * k})`;
+        ctx.strokeStyle = `rgba(255,255,255,${0.2 + 0.22 * b})`;
+        ctx.stroke();
+      }
+
+      // nodes
+      for (let i = 0; i < COUNT; i++) {
+        const k = (pz[i] + 1) / 2;
+        const big = hub(i);
+        const r = base * (big ? 1.9 : 1) * (0.6 + 0.8 * k);
+        const glow = pulse[i];
+        if (glow > 0.02) {
+          ctx.beginPath();
+          ctx.arc(px[i], py[i], r * (2.2 + 3.2 * (1 - glow)), 0, 6.2832);
+          ctx.strokeStyle = `rgba(255,255,255,${0.55 * glow * (0.4 + 0.6 * k)})`;
+          ctx.lineWidth = Math.max(1, S * 0.004);
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.arc(px[i], py[i], r, 0, 6.2832);
+        ctx.fillStyle = `rgba(255,255,255,${0.35 + 0.65 * k})`;
+        ctx.fill();
+      }
+
+      // packets
+      for (const k of packets) {
+        const [i, j] = edges[k.e];
+        const a = k.rev ? j : i;
+        const bIdx = k.rev ? i : j;
+        const x = px[a] + (px[bIdx] - px[a]) * k.p;
+        const y = py[a] + (py[bIdx] - py[a]) * k.p;
+        const depth = (pz[a] + (pz[bIdx] - pz[a]) * k.p + 1) / 2;
+        ctx.beginPath();
+        ctx.arc(x, y, base * (1.8 + depth), 0, 6.2832);
+        ctx.fillStyle = `rgba(255,255,255,${0.18 + 0.15 * depth})`;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(x, y, base * (0.9 + 0.6 * depth), 0, 6.2832);
+        ctx.fillStyle = "rgba(255,255,255,0.95)";
         ctx.fill();
       }
     };
@@ -121,7 +191,10 @@ function DotSphere() {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       t += dt;
-      if (visible) draw();
+      if (visible) {
+        step(dt);
+        draw();
+      }
       raf = requestAnimationFrame(frame);
     };
 
@@ -179,7 +252,7 @@ export default function ServicesOrbit({ items, cta }: { items: Item[]; cta: stri
       {/* soft glow behind the sphere */}
       <div className="pointer-events-none absolute inset-[18%] rounded-full bg-electric/15 blur-3xl" />
       {/* dashed ring */}
-      <div className="pointer-events-none absolute inset-[6%] rounded-full border border-dashed border-navy/25" />
+      <div className="pointer-events-none absolute inset-[6%] rounded-full border border-dashed border-white/55" />
       {/* sphere */}
       <div className="absolute inset-[14%]">
         <DotSphere />
@@ -229,7 +302,7 @@ export default function ServicesOrbit({ items, cta }: { items: Item[]; cta: stri
             <span
               aria-hidden="true"
               className={`pointer-events-none absolute hidden w-44 text-sm font-semibold leading-snug transition-colors duration-300 lg:block xl:w-52 xl:text-base ${labelPos} ${
-                isActive ? "text-navy opacity-0" : "text-navy/55"
+                isActive ? "text-white opacity-0" : "text-white/85"
               }`}
             >
               {item.title}

@@ -94,6 +94,34 @@ const industryCopy: [string, string][] = [
   ["Manufacturing", "Improve visibility, integration, and efficiency across operations."],
 ];
 
+// "How we deliver": four-step carousel shown below Services (copy supplied by the client).
+export const deliver = {
+  eyebrow: "How we deliver",
+  headline: "Strategy. Build. Secure. Run.",
+  steps: [
+    {
+      title: "Strategy",
+      text: "Advisory, assessments and roadmaps that start from your business goals.",
+      image: "/images/home/deliver-strategy.webp",
+    },
+    {
+      title: "Build",
+      text: "Our specialist companies design, implement and integrate, under one program office.",
+      image: "/images/home/deliver-build.webp",
+    },
+    {
+      title: "Secure",
+      text: "Security and compliance built into every layer, not added at the end.",
+      image: "/images/home/deliver-secure.webp",
+    },
+    {
+      title: "Run",
+      text: "Managed services, resident engineers and continuous improvement under clear SLAs.",
+      image: "/images/home/deliver-run.webp",
+    },
+  ],
+};
+
 export const industries = {
   eyebrow: "INDUSTRY EXPERTISE",
   headline: "Industry Knowledge. Technology That Delivers.",

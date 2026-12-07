@@ -28,6 +28,15 @@ export default function FooterCta() {
 
   return (
     <>
+      {/* Home page: one long, soft vertical blend from the dark Partners section above, through a
+          dimmed blue, and back into navy at the very bottom (no band, no hard edge). Sits behind the
+          footer content (the footer is `isolate`). */}
+      {pathname === "/" && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_45%_at_18%_32%,rgba(1,101,232,0.28),transparent_70%),linear-gradient(to_bottom,#000a3d_0%,#00104f_10%,#041a78_25%,#082593_42%,#071f86_58%,#031363_74%,#000c45_90%,#000a3d_100%)]"
+        />
+      )}
       <section className="relative overflow-hidden">
         <FlagMark className="pointer-events-none absolute right-6 top-1/2 aspect-square h-[78%] -translate-y-1/2 text-white/10 sm:right-12" />
         <Container className="relative py-24 sm:py-32">

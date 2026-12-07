@@ -136,3 +136,21 @@
     0 10px 34px -8px rgba(1, 101, 232, 0.6),
     0 0 28px -6px rgba(137, 193, 240, 0.8);
 }
+
+/* "How we deliver" carousel (structure and motion modelled on the arqqa.net Trust Signals slider). */
+@keyframes deliver-in {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes deliver-kenburns {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+@keyframes deliver-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deliver-anim { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .deliver-progress { animation: none !important; width: 100% !important; }
+}

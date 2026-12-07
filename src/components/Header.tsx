@@ -200,10 +200,10 @@ export default function Header() {
   return (
     // h-0 sticky shell: the floating pill overlays the page's first section instead of pushing it down.
     <header ref={ref} onMouseLeave={() => setOpen(null)} className="sticky top-0 z-50 h-0">
-      {/* Full-width bar behind the links, with a thin line along its bottom edge. */}
+      {/* Full-width frosted-glass bar behind the links, with a thin line along its bottom edge. */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-[100px] border-b border-white/20 bg-navy"
+        className="absolute inset-x-0 top-0 h-[100px] border-b border-white/20 bg-gradient-to-b from-navy/85 to-navy/65 shadow-[0_8px_32px_-12px_rgba(0,10,61,0.5),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-xl backdrop-saturate-150"
       />
       <div className="absolute inset-x-0 top-4 px-4 sm:px-6">
         <div className="relative mx-auto max-w-[88rem]">
