@@ -21,7 +21,7 @@ Corporate site for Raya Information Technology. Next.js 16 + Tailwind v4 + motio
 ## 3. What's built
 - **Home** (one continuous white-to-navy gradient): hero (looping video), Who we are (city-of-light artwork), By The
   Numbers (three compact fact cards; its tag, headline and intro line are PROPOSED EDIT, needs sign-off), Solutions (carousel of light glass cards), How We Deliver (Strategize / Build / Secure / Run slider),
-  Services (animated network globe with numbered nodes + hover cards), Industries (slider), Sustainability,
+  Services (looping glass-shape video inside an orbit of numbered nodes + hover cards), Industries (slider), Sustainability,
   Partners (white logo marquee).
 - **Who We Are**: About Raya IT (Mission & Vision, Journey timeline, Key Facts, Regional Presence), Our Businesses,
   Leadership, Our Partners, Awards & Certifications (67 awards with year filter), Financial Statements (PDF cards).

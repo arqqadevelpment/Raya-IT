@@ -25,7 +25,7 @@ https://raya-it.net. Animation / UI reference: Protexy. Follow the style below s
   - `motion.tsx`: `Reveal`, `SplitHeading`, `Counter`, `ParallaxBg`, `PixelReveal`, `Marquee`, `ScrollWords`.
   - `ui.tsx`: `Container`, `Eyebrow`, `ButtonLink`, `ReadMore`.
   - `PageHero`, `FooterCta` (client; hidden on `/contact*`; topic-aware on `/solutions/digital-workplace*`),
-    `HeroVideo` (looping background video, tinted navy), `SolutionCards` (carousel), `ServicesOrbit` (network globe),
+    `HeroVideo` (looping background video, tinted navy), `SolutionCards` (carousel), `ServicesOrbit` (centre video + numbered orbit),
     `HowWeDeliver` (slider), `IndustriesSlider` (exports `Card`), `WorkplaceDetailPage`, `UseCasesSlider`, `AwardsGrid`, `DirectorCard`, `Header`, `Footer`, `FlagMark`.
 - Images: `public/images/<area>/...`. Prefer **webp**.
 
