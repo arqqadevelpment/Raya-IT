@@ -35,7 +35,7 @@ export default async function SitePage({ params }: { params: Promise<Params> }) 
       <PageHero title={page.title} eyebrow={page.groupTitle} trail={page.trail} />
 
       {page.sections.length > 0 && (
-        <nav aria-label="On this page" className="sticky top-[100px] z-30 border-b border-mist bg-white">
+        <nav aria-label="On this page" className="sticky top-[148px] z-30 border-b border-mist bg-white">
           <Container className="flex gap-6 overflow-x-auto py-3 text-sm font-medium">
             {page.sections.map((s) => (
               <a key={s} href={`#${toId(s)}`} className="whitespace-nowrap text-navy hover:text-electric">
@@ -72,7 +72,7 @@ export default async function SitePage({ params }: { params: Promise<Params> }) 
         {page.sections.length > 0 ? (
           <div className="space-y-12">
             {page.sections.map((s) => (
-              <section key={s} id={toId(s)} className="scroll-mt-32">
+              <section key={s} id={toId(s)} className="scroll-mt-48">
                 <h2 className="text-2xl font-bold text-navy">{s}</h2>
                 <Placeholder />
               </section>

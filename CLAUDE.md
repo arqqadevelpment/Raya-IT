@@ -25,8 +25,8 @@ https://raya-it.net. Animation / UI reference: Protexy. Follow the style below s
   - `motion.tsx`: `Reveal`, `SplitHeading`, `Counter`, `ParallaxBg`, `PixelReveal`, `Marquee`, `ScrollWords`.
   - `ui.tsx`: `Container`, `Eyebrow`, `ButtonLink`, `ReadMore`.
   - `PageHero`, `FooterCta` (client; hidden on `/contact*`; topic-aware on `/solutions/digital-workplace*`),
-    `SolutionCards`, `ServicesOrbit`, `IndustriesSlider` (exports `Card`), `WorkplaceDetailPage`,
-    `UseCasesSlider`, `AwardsGrid`, `DirectorCard`, `Header`, `Footer`, `FlagMark`.
+    `HeroVideo` (looping background video, tinted navy), `SolutionCards` (carousel), `ServicesOrbit` (network globe),
+    `HowWeDeliver` (slider), `IndustriesSlider` (exports `Card`), `WorkplaceDetailPage`, `UseCasesSlider`, `AwardsGrid`, `DirectorCard`, `Header`, `Footer`, `FlagMark`.
 - Images: `public/images/<area>/...`. Prefer **webp**.
 
 ## Brand tokens (defined in `src/app/globals.css`)
@@ -41,17 +41,32 @@ Font: Inter Variable. Container: `max-w-page` (80rem) with `px-5 sm:px-8`.
   (transparent fill, navy text). Do not reintroduce solid-filled or pill-with-arrow-circle buttons.
 - **Headings**: use `SplitHeading` (word-reveal). The coloured part (`accent`) is a **gradient**, not a flat colour.
   Pass `accentClassName="text-electric"` on light backgrounds, default (`text-sky`) on dark ones — this only selects
-  the light/dark gradient. For a whole line in gradient use the `gradient` prop. Force a line break with `" \n "`.
+  the gradient: `text-sky` = on dark, `text-electric` = on light, `text-white` = pale gradient for mid-blue,
+  `text-navy` = navy gradient. For a whole line in gradient use the `gradient` prop. Force a line break with `" \n "`.
   Many headings are intentionally **2 lines**.
 - **No decorative numbers or "tag" labels** on cards/sections (e.g. "01", "Solution 01", small eyebrow tags were removed
-  from cards and Digital Workplace sections). Don't add them back unless asked.
-- **Cards on dark sections**: translucent dark glass (`bg-deep/45…70`, `border-white/10`, `backdrop-blur`), white text,
-  sky links. Icons on dark glass: rounded-2xl tile `border-white/25 bg-white/15 backdrop-blur-md` with thin white
-  lucide icon (`size 26`, `strokeWidth 1.6`). Solution cards have **no icons**.
+  from cards and Digital Workplace sections). Don't add them back unless asked. (The numbered Services nodes are intentional.)
+- **Home page is one continuous gradient** (white → mid-blue → navy → deep). Each section starts on the colour the one
+  above ends with; keep it seamless (no bands or hard edges) when adding or editing a section. The footer has its own
+  matching blend on `/`.
+- **By the numbers** (`FactsSection`, home): light, part of the continuous gradient, everything centred
+  with a one-line title, three compact cards. The client rejected a dark, centred version.
+- **Home Solutions cards**: light frosted glass, navy text, a blue fill that sweeps up on hover, four cards in view (2 tablet, 1 phone),
+  arrows below on the right that loop. **No icons, no tags.**
+- **Fact / number cards** (Home, About): white or translucent white, thin electric lucide icon, numbers count up
+  (`Counter`), blue glow on hover on the About page.
+- **Cards on dark sections** (inner pages): translucent dark glass (`bg-deep/45…70`, `border-white/10`,
+  `backdrop-blur`), white text, sky links. Icons on dark glass: rounded-2xl tile
+  `border-white/25 bg-white/15 backdrop-blur-md` with thin white lucide icon (`size 26`, `strokeWidth 1.6`).
+- **Header**: frosted navy glass bar; desktop nav from 1024px, mobile menu below that. Check 1024–1280px when
+  touching it.
+- **Who We Are page headers** play a looping video (`PageHero video="/…-hero.mp4"`); no emblem over video.
+- **Partner logos**: white versions on the home page (`images/partners/white/`), full colour on the Partners page.
+  Add both when adding a partner.
 - **Backgrounds**: image sections use `ParallaxBg` + a `bg-deep/xx` overlay; keep text readable.
 - **Emblem (`FlagMark`)** must never be cropped: place it fully inside its container (not with negative offsets) and
   below the header bar in `PageHero`.
-- **Sections alternate** `bg-white` / `bg-surface` on light pages. CTA at the bottom of pages comes from `FooterCta`.
+- **Inner light pages alternate** `bg-white` / `bg-surface`. CTA at the bottom of pages comes from `FooterCta`.
 - **Copy**: reduce long text when asked; shortened/invented wording is marked in content files with
   `PROPOSED EDIT` comments for the client to review — keep doing that when you write copy that isn't from the old site.
 - Services shown on the home page are the 6 in the sitemap (the brief once said "eight"; not confirmed).
@@ -69,8 +84,10 @@ Font: Inter Variable. Container: `max-w-page` (80rem) with `px-5 sm:px-8`.
 Client drops original PNG/JPG into `public/images/...`. Convert with Python PIL (or `sips`) to webp
 (quality ~82), save under the path the content file already references (keep the filename), then move the original out
 of the repo. Don't commit large originals or stray reference files (e.g. `public/index.html`).
+Videos are already about 160 MB in `public/`: compress new ones before adding them.
 
 ## Git
+- Several people work on this repo: `git pull` before starting.
 - Remote: `github.com/arqqadevelpment/Raya-IT`. Work happens on a branch (`hero-video` worktree) and is pushed with
   `git push origin hero-video:main` **only when the client asks**. Never force-push.
 - Commit message style: short imperative subject + bullet list; end with the required Co-Authored-By line.

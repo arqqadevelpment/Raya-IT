@@ -19,20 +19,24 @@ Corporate site for Raya Information Technology. Next.js 16 + Tailwind v4 + motio
 (`src/app/[...slug]/page.tsx`). Old site used for content: https://raya-it.net.
 
 ## 3. What's built
-- **Home**: hero (looping wave video), Who we are (key facts), Solutions (image background, dark glass cards),
-  Services (animated dot-sphere "orbit" with numbered nodes + hover cards), Industries (slider),
-  Sustainability, Partners (logo marquee).
+- **Home** (one continuous white-to-navy gradient): hero (looping video), Who we are (city-of-light artwork), By The
+  Numbers (three compact fact cards; its tag, headline and intro line are PROPOSED EDIT, needs sign-off), Solutions (carousel of light glass cards), How We Deliver (Strategize / Build / Secure / Run slider),
+  Services (animated network globe with numbered nodes + hover cards), Industries (slider), Sustainability,
+  Partners (white logo marquee).
 - **Who We Are**: About Raya IT (Mission & Vision, Journey timeline, Key Facts, Regional Presence), Our Businesses,
   Leadership, Our Partners, Awards & Certifications (67 awards with year filter), Financial Statements (PDF cards).
 - **Solutions → Digital Workplace**: main page + **Collaboration** + **Integrated Low Current** detail pages
   (shared template `WorkplaceDetailPage`).
 - **Contact** page with inquiry form (also reached from the topic-aware footer CTA).
-- Header with mega menu, footer, breadcrumbs, page hero with emblem.
+- Header first row: Career, Contact Us and page search (`src/components/TopBar.tsx`). The header is 148px tall.
+- **Products** menu item: placeholder page only, content still needed from the client.
+- Header with mega menu (frosted navy glass), footer, breadcrumbs, page hero (video on Who We Are pages, emblem
+  elsewhere).
 
 ## 4. Design language (short version)
 Brand blues (navy `#001780`, electric `#0165E8`, sky `#89C1F0`), Inter font. Glowing gradient-stroke buttons,
-gradient accent in headings, dark glass cards on dark sections, alternating white / light-blue sections, parallax
-image backgrounds with a dark overlay. No small number/tag labels on cards. Full rules: `CLAUDE.md`.
+gradient accent in headings, frosted glass cards, a continuous gradient down the home page, alternating white /
+light-blue sections on inner pages, parallax image backgrounds. No small number/tag labels on cards. Full rules: `CLAUDE.md`.
 
 ## 5. How the client works with us
 They send a screenshot and a short instruction. Change exactly that, check it in the browser (desktop + mobile),
@@ -62,8 +66,9 @@ remove the original from the repo. Credits: `docs/image-credits.md`. Homepage co
    Customer Experience summary, Raya Added Value titles, Increase Productivity text) is **ours, not the client's** —
    needs sign-off.
 5. Remaining sitemap pages still use the placeholder template (most of Solutions, Services, Industries, Media Center).
-6. Mobile / tablet review of the newest pieces (Services orbit card on tap, glow buttons in the header menu).
+6. Mobile / tablet review of the newest pieces (Services globe card on tap, How We Deliver, Solutions carousel).
 7. Public preview link / deployment.
+8. Page weight: the header videos total about 160 MB; compress them before going live.
 
 ## 9. Gotchas we hit
 - Cache Components: don't use `new Date()` / random values in server components.

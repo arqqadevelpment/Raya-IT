@@ -1,12 +1,11 @@
 import Image from "next/image";
-import { Award, Building2, Users } from "lucide-react";
+import FactsSection from "@/components/FactsSection";
 import HeroVideo from "@/components/HeroVideo";
 import HowWeDeliver from "@/components/HowWeDeliver";
 import IndustriesSlider from "@/components/IndustriesSlider";
 import ServicesOrbit from "@/components/ServicesOrbit";
 import SolutionsGrid from "@/components/SolutionCards";
 import {
-  Counter,
   Marquee,
   ParallaxBg,
   Reveal,
@@ -25,18 +24,11 @@ import {
 } from "@/content/home";
 import { partnerLogos, type Partner } from "@/content/partners";
 
-// One thin line icon per key fact (keyed by the label in the content file).
-const factIcons: Record<string, typeof Users> = {
-  Customers: Users,
-  "Qualified Experts": Award,
-  Subsidiaries: Building2,
-};
-
 export default function Home() {
   return (
     <>
       {/* 01 — Hero: looping wave video background */}
-      <section className="relative isolate flex min-h-svh flex-col overflow-hidden bg-deep pt-28 text-white">
+      <section className="relative isolate flex min-h-svh flex-col overflow-hidden bg-deep pt-[9.5rem] text-white">
         <HeroVideo />
 
         <Container className="relative flex flex-1 flex-col items-center justify-center py-24 text-center">
@@ -48,11 +40,6 @@ export default function Home() {
           />
           <Reveal delay={0.55} className="mx-auto mt-8 max-w-2xl">
             <p className="text-lg leading-relaxed text-white/75">{hero.text}</p>
-            <div className="mt-9 flex flex-wrap justify-center gap-3">
-              <ButtonLink href={hero.secondary.href} variant="outlineLight">
-                {hero.secondary.label}
-              </ButtonLink>
-            </div>
           </Reveal>
         </Container>
       </section>
@@ -61,7 +48,7 @@ export default function Home() {
       <section className="relative overflow-hidden bg-gradient-to-b from-white to-[#eaf3fd] pb-24 pt-24 sm:pb-32 sm:pt-32">
         <ParallaxBg strength={10} className="opacity-40 lg:opacity-100">
           <Image
-            src="/images/home/discover-bg.webp"
+            src="/images/home/discover-bg-v2.webp"
             alt=""
             fill
             unoptimized
@@ -72,13 +59,13 @@ export default function Home() {
         <Container className="relative">
           <div className="flex max-w-xl flex-col">
             <Reveal>
-              <p className="text-base text-grey">{discover.eyebrow}</p>
+              <p className="text-xl text-grey">{discover.eyebrow}</p>
             </Reveal>
             <h2 className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
               <SplitHeading as="span" text="Your Technology Partner" className="block text-navy" />
               <SplitHeading
                 as="span"
-                text="for What’s Next."
+                text="for What’s Next"
                 delay={0.2}
                 gradient
                 className="block text-electric"
@@ -95,26 +82,11 @@ export default function Home() {
               <ButtonLink href={discover.cta.href} tone="light">{discover.cta.label}</ButtonLink>
             </Reveal>
           </div>
-
-          {/* Stats: one bordered container, divided cells */}
-          <Reveal delay={0.1} className="mt-12 max-w-3xl">
-            <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {discover.facts.map((f) => {
-                const Icon = factIcons[f.label];
-                return (
-                <div key={f.label} className="flex flex-col rounded-2xl border border-mist bg-white/50 p-6 backdrop-blur-md">
-                  <Icon size={28} strokeWidth={1.6} className="mb-5 text-electric" aria-hidden="true" />
-                  <dd className="order-1 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-                    <Counter to={f.to} suffix={f.suffix} group={f.group} replay />
-                  </dd>
-                  <dt className="order-2 mt-4 text-sm leading-snug text-ink/65">{f.label}</dt>
-                </div>
-                );
-              })}
-            </dl>
-          </Reveal>
         </Container>
       </section>
+
+      {/* 02b — Key facts */}
+      <FactsSection />
 
       {/* 03 — Solutions */}
       <section className="relative overflow-hidden bg-[linear-gradient(to_bottom,#eaf3fd_0%,#d2e4f8_16%,#a9cbf1_34%,#7eace6_52%,#568ad3_68%,#3d74c4_82%,#3069c0_92%,#2b66bd_100%)] py-24 sm:py-32" id="solutions">
@@ -130,12 +102,15 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* 04 — Services (orbit: dot-mesh sphere with numbered service nodes) */}
-      <section className="relative -mt-px overflow-hidden bg-[linear-gradient(to_bottom,#2b66bd_0%,#2963bf_20%,#2460c2_45%,#1f5cc4_75%,#1b58c6_100%)] py-24 text-white sm:py-32" id="services">
+      {/* 04 — How we deliver (carousel, like the arqqa.net Trust Signals section) */}
+      <HowWeDeliver />
+
+      {/* 04b — Services (orbit: dot-mesh sphere with numbered service nodes) */}
+      <section className="relative -mt-px overflow-hidden bg-[linear-gradient(to_bottom,#2460c0_0%,#2060c4_20%,#1d5ac6_45%,#1955ca_75%,#1650cc_100%)] py-24 text-white sm:py-32" id="services">
         <Container className="relative">
           <div className="mx-auto max-w-3xl text-center">
             <Reveal>
-              <p className="text-base text-white/70">{services.eyebrow}</p>
+              <p className="text-xl text-white/70">{services.eyebrow}</p>
             </Reveal>
             <SplitHeading
               text={services.headline}
@@ -153,16 +128,13 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* 04b — How we deliver (carousel, like the arqqa.net Trust Signals section) */}
-      <HowWeDeliver />
-
       {/* 05 — Industries */}
       <section className="relative -mt-px bg-gradient-to-b from-[#1650cc] to-navy py-24 text-white sm:py-32" id="industries">
         <Container>
           <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
             <div>
               <Reveal>
-                <p className="text-base text-white/65">{industries.eyebrow}</p>
+                <p className="text-xl text-white/65">{industries.eyebrow}</p>
               </Reveal>
               <SplitHeading
                 text={industries.headline}
@@ -199,7 +171,7 @@ export default function Home() {
           <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-start">
             <div>
               <Reveal>
-                <p className="text-base text-white/70">{sustainability.eyebrow}</p>
+                <p className="text-xl text-white/70">{sustainability.eyebrow}</p>
               </Reveal>
               <h2 className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
                 <SplitHeading as="span" text={sustainability.lines[0]} className="block text-white" />

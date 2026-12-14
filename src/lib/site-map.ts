@@ -18,6 +18,8 @@ export type MenuGroup = {
   /** True when the menu item has no landing page of its own (sitemap: "No Landing Page"). */
   hub: boolean;
   items: SiteNode[];
+  /** Set for a menu entry that is a plain link to one page (no drop-down). */
+  href?: string;
 };
 
 const inner = (title: string, slug: string, sections?: string[]): SiteNode => ({
@@ -111,6 +113,8 @@ export const menu: MenuGroup[] = [
       ]),
     ],
   },
+  // Added at the client's request (not in the sitemap). Its contents are still to be provided.
+  { title: "Products", slug: "products", hub: false, href: "/products", items: [] },
   {
     title: "Industries",
     slug: "industries",
@@ -190,6 +194,7 @@ const walk = (e: PageEntry) => {
 };
 
 for (const g of menu) {
+  if (g.href) walk(build(inner(g.title, g.slug), "", [], g.title));
   for (const n of g.items) {
     walk(build(n, `/${g.slug}`, [{ title: g.title }], g.title));
   }

@@ -66,7 +66,7 @@ export default function AboutPage() {
         video="/about-hero.mp4"
       />
 
-      <nav aria-label="On this page" className="sticky top-[100px] z-30 border-b border-mist bg-white">
+      <nav aria-label="On this page" className="sticky top-[148px] z-30 border-b border-mist bg-white">
         <Container className="flex gap-6 overflow-x-auto py-3 text-sm font-medium">
           {sections.map((s) => (
             <a key={s.id} href={`#${s.id}`} className="whitespace-nowrap text-navy hover:text-electric">
@@ -94,7 +94,7 @@ export default function AboutPage() {
       </section>
 
       {/* Mission & Vision */}
-      <section id="mission-vision" className="scroll-mt-32 bg-deep py-24 text-white sm:py-32">
+      <section id="mission-vision" className="scroll-mt-48 bg-deep py-24 text-white sm:py-32">
         <Container>
           <SplitHeading
             text="Mission & Vision"
@@ -130,7 +130,7 @@ export default function AboutPage() {
       </section>
 
       {/* Our Journey */}
-      <section id="our-journey" className="scroll-mt-32 bg-surface py-24 sm:py-32">
+      <section id="our-journey" className="scroll-mt-48 bg-surface py-24 sm:py-32">
         <Container>
           <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-start">
             <SplitHeading
@@ -148,7 +148,7 @@ export default function AboutPage() {
       </section>
 
       {/* Key Facts */}
-      <section id="key-facts" className="scroll-mt-32 bg-white py-24 sm:py-32">
+      <section id="key-facts" className="scroll-mt-48 bg-white py-24 sm:py-32">
         <Container>
           <SplitHeading
             text="Key Facts"
@@ -185,7 +185,7 @@ export default function AboutPage() {
       </section>
 
       {/* Regional Presence */}
-      <section id="regional-presence" className="scroll-mt-32 bg-deep py-24 text-white sm:py-32">
+      <section id="regional-presence" className="scroll-mt-48 bg-deep py-24 text-white sm:py-32">
         <Container>
           <SplitHeading
             text="Regional Presence"

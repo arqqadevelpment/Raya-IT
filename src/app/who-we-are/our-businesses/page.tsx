@@ -16,7 +16,7 @@ export default function OurBusinessesPage() {
         video="/businesses-hero.mp4"
       />
 
-      <nav aria-label="On this page" className="sticky top-[100px] z-30 border-b border-mist bg-white">
+      <nav aria-label="On this page" className="sticky top-[148px] z-30 border-b border-mist bg-white">
         <Container className="flex gap-6 overflow-x-auto py-3 text-sm font-medium">
           {businesses.map((b) => (
             <a key={b.id} href={`#${b.id}`} className="whitespace-nowrap text-navy hover:text-electric">
@@ -32,7 +32,7 @@ export default function OurBusinessesPage() {
           <section
             key={b.id}
             id={b.id}
-            className={`scroll-mt-32 py-20 sm:py-28 ${i % 2 === 0 ? "bg-white" : "bg-surface"}`}
+            className={`scroll-mt-48 py-20 sm:py-28 ${i % 2 === 0 ? "bg-white" : "bg-surface"}`}
           >
             <Container className="grid items-stretch gap-12 lg:grid-cols-2 lg:gap-20">
               <PixelReveal

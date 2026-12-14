@@ -26,7 +26,7 @@ export default function Footer() {
               {menu.map((g) => (
                 <li key={g.slug}>
                   <Link
-                    href={`/${g.slug}/${g.items[0].slug}`}
+                    href={g.href ?? `/${g.slug}/${g.items[0].slug}`}
                     className="text-white/75 hover:text-white"
                   >
                     {g.title}

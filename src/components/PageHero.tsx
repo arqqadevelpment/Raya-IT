@@ -22,14 +22,14 @@ export default function PageHero({
   return (
     <section className="relative isolate overflow-hidden bg-navy text-white">
       {video && <HeroVideo src={video} />}
-      {/* Emblem is centred in the area BELOW the header bar (top-[4.5rem]) so the header never covers it. */}
+      {/* Emblem is centred in the area BELOW the header bar (top-[7.5rem]) so the header never covers it. */}
       {/* No emblem over a background video. */}
       {!video && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 top-[4.5rem]">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 top-[7.5rem]">
           <FlagMark className="absolute right-6 top-1/2 aspect-square h-[78%] -translate-y-1/2 text-electric/25 sm:right-12" />
         </div>
       )}
-      <Container className="relative pb-14 pt-32 sm:pb-20 sm:pt-40">
+      <Container className="relative pb-14 pt-[11rem] sm:pb-20 sm:pt-[13rem]">
         <Breadcrumbs trail={trail} current={title} onDark />
         <div className="mt-8 max-w-3xl">
           {eyebrow && <Eyebrow onDark>{eyebrow}</Eyebrow>}

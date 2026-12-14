@@ -1,7 +1,8 @@
 "use client";
 
-// Solutions carousel: heading + intro on top, then one horizontal row of glass cards that can be
-// moved with the arrows, by swiping, or with a trackpad (snaps card by card).
+// Solutions carousel: heading + intro on top, then four glass cards centred in the page width (two on
+// tablets, one on phones). The arrows (below, on the right) switch one card at a time and loop around at both ends;
+// swiping and trackpads work too.
 
 import Link from "next/link";
 import { useRef } from "react";
@@ -13,10 +14,10 @@ type Item = { title: string; description: string; href: string };
 
 function Card({ item, cta }: { item: Item; cta: string }) {
   return (
-    <li className="w-[17rem] shrink-0 snap-start sm:w-[19rem]">
+    <li className="shrink-0 basis-full snap-start sm:basis-[calc((100%-1.25rem)/2)] lg:basis-[calc((100%-3.75rem)/4)]">
       <Link
         href={item.href}
-        className="group/card relative flex h-full min-h-[22rem] w-full flex-col overflow-hidden rounded-xl border border-white/60 bg-gradient-to-br from-[#dfeaf9]/70 to-[#dfeaf9]/35 p-6 text-navy shadow-[0_18px_40px_-22px_rgba(0,23,128,0.45),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-xl backdrop-saturate-150 transition-[transform,box-shadow] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:shadow-[0_28px_60px_-24px_rgba(1,101,232,0.65)]"
+        className="group/card relative flex h-full min-h-[22rem] w-full flex-col overflow-hidden rounded-xl border border-white/60 bg-gradient-to-br from-[#dfeaf9]/70 to-[#dfeaf9]/35 p-6 text-navy shadow-[0_22px_30px_-30px_rgba(0,23,128,0.6),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-xl backdrop-saturate-150 transition-[transform,box-shadow] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:shadow-[0_22px_36px_-18px_rgba(0,23,128,0.6)]"
       >
         {/* Hover: a brand-blue fill sweeps up from the bottom and the card content turns white. */}
         <span
@@ -65,12 +66,15 @@ export default function SolutionsGrid({
   cardCta: string;
   items: Item[];
 }) {
-  const scroller = useRef<HTMLDivElement>(null);
+  const scroller = useRef<HTMLUListElement>(null);
   const move = (dir: 1 | -1) => {
     const el = scroller.current;
     if (!el) return;
     const card = el.querySelector("li") as HTMLElement | null;
-    el.scrollBy({ left: dir * ((card?.offsetWidth ?? 336) + 20), behavior: "smooth" });
+    const end = el.scrollWidth - el.clientWidth;
+    if (dir === 1 && el.scrollLeft >= end - 4) el.scrollTo({ left: 0, behavior: "smooth" });
+    else if (dir === -1 && el.scrollLeft <= 4) el.scrollTo({ left: end, behavior: "smooth" });
+    else el.scrollBy({ left: dir * ((card?.offsetWidth ?? 280) + 20), behavior: "smooth" });
   };
 
   return (
@@ -79,7 +83,7 @@ export default function SolutionsGrid({
       <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-start">
         <div>
           <Reveal>
-            <p className="text-base text-ink/55">{eyebrow}</p>
+            <p className="text-xl text-ink/55">{eyebrow}</p>
           </Reveal>
           <SplitHeading
             text={headline}
@@ -93,17 +97,18 @@ export default function SolutionsGrid({
         </Reveal>
       </div>
 
-      {/* One scrolling row; it bleeds to the page edges so the next card peeks in. */}
-      <div
+      {/* A scrolling row clips shadows: the padding (2px under the card gap) leaves room for them, so keep each
+          shadow's blur + spread within 18px at the sides and 40px below.
+          The resting shadow falls straight down (blur = spread), or the off-screen next card would leave a
+          sliver at the edge. No mask here: it would dull the cards' frosted glass. */}
+      <ul
         ref={scroller}
-        className="mt-10 w-screen -ml-(--gutter) overflow-x-auto pb-10 pl-(--gutter) pr-0 pt-4 [--gutter:calc(max(0px,(100vw-80rem)/2)+1.25rem)] sm:[--gutter:calc(max(0px,(100vw-80rem)/2)+2rem)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory scroll-pl-(--gutter)"
+        className="-mx-[18px] mt-10 flex snap-x snap-mandatory scroll-px-[18px] gap-5 overflow-x-auto px-[18px] pb-10 pt-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        <ul className="flex w-max gap-5">
-          {items.map((item) => (
-            <Card key={item.title} item={item} cta={cardCta} />
-          ))}
-        </ul>
-      </div>
+        {items.map((item) => (
+          <Card key={item.title} item={item} cta={cardCta} />
+        ))}
+      </ul>
 
       <div className="flex justify-end gap-3">
         <button

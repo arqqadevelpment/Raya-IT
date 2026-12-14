@@ -100,7 +100,7 @@ export default function ContactPage({
       </section>
 
       {/* Offices: three per row */}
-      <section id="offices" aria-labelledby="offices-h" className="scroll-mt-28 bg-surface py-16 sm:py-20">
+      <section id="offices" aria-labelledby="offices-h" className="scroll-mt-40 bg-surface py-16 sm:py-20">
         <Container>
           <h2 id="offices-h" className="text-3xl font-bold tracking-tight text-navy sm:text-4xl">
             Offices

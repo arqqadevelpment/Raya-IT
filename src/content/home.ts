@@ -8,8 +8,8 @@ const industryItems = menu.find((m) => m.slug === "industries")!.items;
 
 export const hero = {
   eyebrow: "RAYA INFORMATION TECHNOLOGY",
-  headline: "Engineering What’s Next.",
-  accent: "What’s Next.",
+  headline: "Engineering What’s Next",
+  accent: "What’s Next",
   text: "Empowering organizations with integrated technology solutions and expert services that connect today’s business needs with tomorrow’s opportunities.",
   primary: { label: "Explore Our Solutions", href: `/solutions/${solutionItems[0].slug}` },
   secondary: { label: "Discover Raya IT", href: "/who-we-are/about-raya-it" },
@@ -17,8 +17,8 @@ export const hero = {
 
 export const discover = {
   eyebrow: "WHO WE ARE",
-  headline: "Your Technology Partner for What’s Next.",
-  accent: "What’s Next.",
+  headline: "Your Technology Partner for What’s Next",
+  accent: "What’s Next",
   // PROPOSED EDIT (requested by client): original two paragraphs condensed into one shorter paragraph.
   paragraphs: [
     "Since 1998, Raya Information Technology has helped enterprises and public-sector organizations transform the way they operate. Through consultancy, systems integration, and a broad portfolio of solutions and services, we connect today’s environments with future-ready technologies across Egypt, Saudi Arabia, and the UAE.",
@@ -30,6 +30,15 @@ export const discover = {
     { to: 6, suffix: "", group: false, label: "Subsidiaries" },
   ],
   cta: { label: "Discover Our Story", href: "/who-we-are/about-raya-it" },
+};
+
+// Key facts section (cards use discover.facts above).
+// PROPOSED EDIT: tag, headline and intro line are ours, not from the brief.
+export const numbers = {
+  eyebrow: "By the numbers",
+  headline: "A Technology Partner Built to Deliver",
+  accent: "Built to Deliver",
+  text: "Since 1998, the people and companies behind Raya IT have supported organizations across Egypt, Saudi Arabia and the UAE.",
 };
 
 const solutionDescriptions = [
@@ -44,8 +53,8 @@ const solutionDescriptions = [
 
 export const solutions = {
   eyebrow: "OUR SOLUTIONS",
-  headline: "One Connected Portfolio. Endless Possibilities.",
-  accent: "Endless Possibilities.",
+  headline: "One Connected Portfolio \n Endless Possibilities",
+  accent: "Endless Possibilities",
   text: "From cloud infrastructure to intelligent applications and customer-facing technologies, Raya IT brings together the capabilities organizations need to build, secure, connect, and advance their digital ecosystems.",
   cardCta: "Explore Solution",
   cta: { label: "View All Solutions", href: `/solutions/${solutionItems[0].slug}` },
@@ -67,8 +76,8 @@ const serviceDescriptions = [
 
 export const services = {
   eyebrow: "OUR SERVICES",
-  headline: "Expertise Beyond Implementation.",
-  accent: "Beyond Implementation.",
+  headline: "Expertise Beyond Implementation",
+  accent: "Beyond Implementation",
   text: "Our specialized teams support technology initiatives from planning and delivery to optimization and day-to-day operations, helping organizations achieve performance, continuity, and lasting value from their investments.",
   cardCta: "Explore Service",
   cta: { label: "View All Services", href: `/services/${serviceItems[0].slug}` },
@@ -94,29 +103,29 @@ const industryCopy: [string, string][] = [
   ["Manufacturing", "Improve visibility, integration, and efficiency across operations."],
 ];
 
-// "How we deliver": four-step carousel shown below Services (copy supplied by the client).
+// "How we deliver": four-step carousel shown above Services (copy supplied by the client).
 export const deliver = {
   eyebrow: "How we deliver",
-  headline: "Strategy. Build. Secure. Run.",
+  headline: "Strategize, Build, Secure, Run",
   steps: [
     {
-      title: "Strategy",
+      title: "Strategize",
       text: "Advisory, assessments and roadmaps that start from your business goals.",
       image: "/images/home/deliver-strategy.webp",
     },
     {
       title: "Build",
-      text: "Our specialist companies design, implement and integrate, under one program office.",
+      text: "Our companies design, implement and integrate, within a unified stack of Raya in Sync.",
       image: "/images/home/deliver-build.webp",
     },
     {
       title: "Secure",
-      text: "Security and compliance built into every layer, not added at the end.",
+      text: "Security and compliance built into every layer.",
       image: "/images/home/deliver-secure.webp",
     },
     {
       title: "Run",
-      text: "Managed services, resident engineers and continuous improvement under clear SLAs.",
+      text: "Managed services and continuous improvement under clear SLAs.",
       image: "/images/home/deliver-run.webp",
     },
   ],
@@ -124,8 +133,8 @@ export const deliver = {
 
 export const industries = {
   eyebrow: "INDUSTRY EXPERTISE",
-  headline: "Industry Knowledge. Technology That Delivers.",
-  accent: "Technology That Delivers.",
+  headline: "Built for the industries \n that run the region",
+  accent: "that run the region",
   text: "Different sectors demand different answers. We combine technology expertise with an understanding of industry requirements to help organizations modernize operations, manage complexity, and deliver better experiences.",
   cta: { label: "Explore Industries", href: `/industries/${industryItems[0].slug}` },
   items: industryCopy.map(([title, description]) => {
@@ -139,25 +148,25 @@ export const industries = {
 export const sustainability = {
   eyebrow: "OUR RESPONSIBILITY",
   // PROPOSED EDIT (requested by client): original headline was "Progress with Purpose."
-  headline: "Technology for a Sustainable Future.",
-  accent: "Sustainable Future.",
+  headline: "Technology for a Sustainable Future",
+  accent: "Sustainable Future",
   // Shown on two lines.
-  lines: ["Technology for", "a Sustainable Future."],
+  lines: ["Technology for", "a Sustainable Future"],
   text: "We recognize the role technology can play in a more efficient and sustainable future. By helping organizations modernize infrastructure, use resources more effectively, and adopt smarter digital systems, we aim to support responsible innovation and long-term value creation.",
   cta: { label: "Explore Our Sustainability Approach", href: "#" },
 };
 
 export const partners = {
   eyebrow: "OUR TECHNOLOGY ECOSYSTEM",
-  headline: "Powered by Leading Technology Partnerships.",
-  accent: "Leading Technology Partnerships.",
+  headline: "Powered by Leading Technology Partnerships",
+  accent: "Leading Technology Partnerships",
   text: "We work with established global technology providers to combine leading platforms and products with local delivery expertise. Together, we help customers build integrated solutions aligned with their business priorities.",
-  cta: { label: "Meet Our Partners", href: "/who-we-are/our-partners" },
+  cta: { label: "Explore Our Partners", href: "/who-we-are/our-partners" },
 };
 
 export const footer = {
-  closingHeadline: "Let’s Shape What’s Next.",
-  accent: "What’s Next.",
+  closingHeadline: "Let’s Shape What’s Next",
+  accent: "What’s Next",
   closingText:
     "Have a technology challenge or transformation goal? Connect with Raya IT and discover the right solution for your business.",
   cta: { label: "Contact Us", href: "/contact" },
@@ -166,7 +175,7 @@ export const footer = {
     { label: "Our Businesses", href: "/who-we-are/our-businesses" },
     { label: "Partners", href: "/who-we-are/our-partners" },
     { label: "Sustainability", href: "#" },
-    { label: "Careers", href: "#" },
+    { label: "Careers", href: "http://careers.rayacorp.com/" },
   ],
   // PROPOSED COPY (requested by client): short line about Raya, condensed from the approved "Discover Raya IT" text.
   about: "A regional systems integrator helping enterprises and public-sector organizations since 1998.",

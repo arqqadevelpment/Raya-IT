@@ -34,6 +34,7 @@ import {
 } from "lucide-react";
 import Logo from "./Logo";
 import FlagMark from "./FlagMark";
+import TopBar from "./TopBar";
 import { menu, type MenuGroup } from "@/lib/site-map";
 import { industries, services, solutions } from "@/content/home";
 
@@ -203,11 +204,14 @@ export default function Header() {
       {/* Full-width frosted-glass bar behind the links, with a thin line along its bottom edge. */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-[100px] border-b border-white/20 bg-gradient-to-b from-navy/85 to-navy/65 shadow-[0_8px_32px_-12px_rgba(0,10,61,0.5),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-xl backdrop-saturate-150"
+        className="absolute inset-x-0 top-0 h-[148px] border-b border-white/20 bg-gradient-to-b from-navy/85 to-navy/65 shadow-[0_8px_32px_-12px_rgba(0,10,61,0.5),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-xl backdrop-saturate-150"
       />
-      <div className="absolute inset-x-0 top-4 px-4 sm:px-6">
-        <div className="relative mx-auto max-w-[88rem]">
-          <div className="relative flex h-[68px] items-center justify-between px-4 pl-6 text-white">
+      <div className="relative z-[60]" onMouseEnter={() => setOpen(null)}>
+        <TopBar />
+      </div>
+      <div className="absolute inset-x-0 top-16">
+        <div className="relative mx-auto max-w-page px-5 sm:px-8 lg:px-16 min-[1440px]:px-8">
+          <div className="relative flex h-[68px] items-center justify-between text-white">
             <Link
               href="/"
               aria-label="Raya IT — home"
@@ -217,25 +221,33 @@ export default function Header() {
             </Link>
 
             <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:ml-3 lg:flex xl:ml-4 xl:gap-1 min-[1440px]:ml-6">
-              {menu.map((g) => (
-                <button
-                  key={g.slug}
-                  type="button"
-                  aria-expanded={open === g.slug}
-                  aria-haspopup="true"
-                  onClick={() => setOpen(open === g.slug ? null : g.slug)}
-                  onMouseEnter={() => setOpen(g.slug)}
-                  className={`flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-2 text-[13px] font-medium xl:px-2.5 xl:text-sm min-[1440px]:px-3 transition-colors hover:text-white ${
-                    open === g.slug || isActive(g.slug) ? "bg-white/10 text-white" : "text-white/70"
-                  }`}
-                >
-                  {g.title}
-                  <ChevronDown
-                    size={14}
-                    className={`transition-transform ${open === g.slug ? "rotate-180" : ""}`}
-                  />
-                </button>
-              ))}
+              {menu.map((g) => {
+                const cls = `flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-2 text-[13px] font-medium xl:px-2.5 xl:text-sm min-[1440px]:px-3 text-white transition-colors hover:bg-white/10 ${
+                  open === g.slug || isActive(g.slug) ? "bg-white/10" : ""
+                }`;
+                // A plain link (e.g. Products) has no drop-down.
+                return g.href ? (
+                  <Link key={g.slug} href={g.href} onMouseEnter={() => setOpen(null)} className={cls}>
+                    {g.title}
+                  </Link>
+                ) : (
+                  <button
+                    key={g.slug}
+                    type="button"
+                    aria-expanded={open === g.slug}
+                    aria-haspopup="true"
+                    onClick={() => setOpen(open === g.slug ? null : g.slug)}
+                    onMouseEnter={() => setOpen(g.slug)}
+                    className={cls}
+                  >
+                    {g.title}
+                    <ChevronDown
+                      size={14}
+                      className={`transition-transform ${open === g.slug ? "rotate-180" : ""}`}
+                    />
+                  </button>
+                );
+              })}
             </nav>
 
             <div className="hidden items-center gap-2 lg:flex">
@@ -244,10 +256,6 @@ export default function Header() {
                 className={`${pill} btn-glow max-xl:hidden`}
               >
                 Technical Support
-              </Link>
-              <Link href="/contact" className={`${pill} btn-glow`}>
-                Contact Us
-                <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
 
@@ -264,7 +272,7 @@ export default function Header() {
 
           {/* Desktop mega menu — floats below the pill; pt-3 bridges the hover gap. */}
           {current && (
-            <div className="absolute left-1/2 top-full hidden w-[min(1120px,100%)] -translate-x-1/2 pt-5 lg:block">
+            <div className="absolute left-1/2 top-full hidden w-[min(1120px,calc(100%-2rem))] -translate-x-1/2 pt-5 lg:block">
               <MegaPanel group={current} close={() => setOpen(null)} />
             </div>
           )}
@@ -273,11 +281,16 @@ export default function Header() {
           {mobile && (
             <nav
               aria-label="Mobile"
-              className="mt-3 max-h-[calc(100dvh-110px)] overflow-y-auto rounded-3xl bg-white text-ink shadow-2xl lg:hidden"
+              className="mt-3 max-h-[calc(100dvh-160px)] overflow-y-auto rounded-3xl bg-white text-ink shadow-2xl lg:hidden"
             >
               <ul className="divide-y divide-mist px-5 py-2">
                 {menu.map((g) => (
                   <li key={g.slug}>
+                    {g.href ? (
+                      <Link href={g.href} className="block py-3.5 font-semibold text-navy">
+                        {g.title}
+                      </Link>
+                    ) : (
                     <button
                       type="button"
                       aria-expanded={mobileOpen === g.slug}
@@ -290,6 +303,7 @@ export default function Header() {
                         className={`transition-transform ${mobileOpen === g.slug ? "rotate-180" : ""}`}
                       />
                     </button>
+                    )}
                     {mobileOpen === g.slug && (
                       <ul className="space-y-1 pb-4 pl-2">
                         {g.items.map((item) => (

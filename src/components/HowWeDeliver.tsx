@@ -1,7 +1,7 @@
 "use client";
 
 // "How we deliver": a full-height carousel, one step at a time (Strategy / Build / Secure / Run).
-// Structure and motion follow the Trust Signals slider on arqqa.net: eyebrow with a counter, a big
+// Structure and motion follow the Trust Signals slider on arqqa.net: eyebrow, a big
 // headline, a short line, a small gradient rule, previous / next buttons, progress dots (the active
 // one fills while the slide autoplays), crossfading backgrounds with a slow zoom, and text that
 // rises in on every change. Hover or focus pauses autoplay.
@@ -28,25 +28,25 @@ export default function HowWeDeliver() {
   const [paused, setPaused] = useState(false);
   const n = steps.length;
   const go = (k: number) => setI((k + n) % n);
-  const pad = (k: number) => String(k).padStart(2, "0");
   const step = steps[i];
 
   return (
     <section
       id="how-we-deliver"
       aria-label={deliver.headline}
-      className="relative -mt-px overflow-hidden bg-gradient-to-b from-[#1b58c6] to-[#1650cc] text-white"
+      className="relative -mt-px overflow-hidden bg-gradient-to-b from-[#2b66bd] to-[#2460c0] text-white"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={(e) => e.target.matches(":focus-visible") && setPaused(true)}
       onBlur={() => setPaused(false)}
     >
       {/* crossfading backgrounds (1.1s) with a slow zoom on the active one. They fade out at the top
-          and bottom edge so the section blends into the gradient of its neighbours (no seam).
+          and bottom edge so the section blends into the gradient of its neighbours (no seam). The mask
+          stops are eased on purpose: a straight ramp shows a band where it starts.
           Per-step photos will replace these soft light pools. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)]"
+        className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.04)_9%,rgba(0,0,0,0.16)_18%,rgba(0,0,0,0.48)_29%,rgba(0,0,0,0.84)_39%,black_48%,black_54%,rgba(0,0,0,0.84)_63%,rgba(0,0,0,0.48)_73%,rgba(0,0,0,0.16)_84%,rgba(0,0,0,0.04)_92%,transparent_100%)]"
       >
       {steps.map((st, k) => {
         const on = k === i;
@@ -90,10 +90,10 @@ export default function HowWeDeliver() {
           {/* the slide: re-keyed so the entrance animation replays on every change */}
           <div key={i} aria-live="polite">
             <p
-              className="deliver-anim text-[0.7rem] font-light uppercase tracking-[0.4em] text-white/75"
+              className="deliver-anim text-base font-light uppercase tracking-[0.3em] text-white/75"
               style={{ animation: "deliver-in 0.7s cubic-bezier(0.22,1,0.36,1) 0.1s both" }}
             >
-              {deliver.eyebrow} · {pad(i + 1)} / {pad(n)}
+              {deliver.eyebrow}
             </p>
             <h2
               className="deliver-anim mt-5 text-[clamp(2.4rem,5vw,4rem)] font-bold leading-[1.08] tracking-tight"
@@ -152,9 +152,6 @@ export default function HowWeDeliver() {
                 </button>
               ))}
             </div>
-            <span className="text-[0.7rem] font-light tracking-[0.3em] text-white/55">
-              {pad(i + 1)} / {pad(n)}
-            </span>
             <button
               type="button"
               aria-label="Next step"
