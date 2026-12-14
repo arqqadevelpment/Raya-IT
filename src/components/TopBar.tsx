@@ -134,7 +134,7 @@ function SiteSearch() {
 }
 
 const linkCls =
-  "whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-white/70 transition-colors hover:text-white";
+  "whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-white transition-colors hover:text-sky";
 
 export default function TopBar() {
   return (
