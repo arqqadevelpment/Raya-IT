@@ -28,20 +28,18 @@ export const heroSlides: {
 }[] = [
   { headline: hero.headline, accent: hero.accent, text: hero.text, tone: "dark", video: true },
   {
-    eyebrow: "Raya IT group",
     headline: "Every Layer of Your\nTransformation, In Sync",
     accent: "In Sync",
     text: "Specialist technology companies that design, build, secure and run every layer of your business technology, working together as one.",
     tone: "light",
-    image: "/images/home/hero-slide-prism-v3.webp",
+    image: "/images/home/hero-slide-prism-v4.jpg",
   },
   {
-    eyebrow: "Raya IT group",
     headline: "Every Layer of Your\nTransformation, In Sync",
     accent: "In Sync",
     text: "Specialist technology companies that design, build, secure and run every layer of your business technology, working together as one.",
     tone: "light",
-    image: "/images/home/hero-slide-orbit-v3.webp",
+    image: "/images/home/hero-slide-orbit-v4.jpg",
   },
 ];
 

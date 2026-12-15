@@ -68,6 +68,8 @@ export default function HeroSlider() {
                 />
                 {/* Keeps the copy readable where the artwork reaches under it on narrow screens. */}
                 <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/70 to-white/30 lg:from-white/0 lg:via-transparent lg:to-transparent" />
+                {/* Light blue wash from the header down, so the copy sits on a soft gradient, not flat white. */}
+                <div className="absolute inset-x-0 top-0 h-3/4 bg-gradient-to-b from-[#7db8f2] via-[#b9d9f8]/70 to-transparent [mask-image:linear-gradient(to_right,black_35%,transparent_62%)]" />
                 {/* Melts the artwork's lower edge into the white section below. */}
                 <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-b from-transparent via-white/80 to-white" />
               </>
