@@ -15,6 +15,36 @@ export const hero = {
   secondary: { label: "Discover Raya IT", href: "/who-we-are/about-raya-it" },
 };
 
+// Hero slider: slide 1 is the video (copy above); slides 2 and 3 are image slides.
+// PROPOSED EDIT: slides 2 and 3 are our rewrite of the client's "Every layer of your transformation" paragraph.
+export const heroSlides: {
+  headline: string;
+  accent: string;
+  text: string;
+  eyebrow?: string;
+  tone: "dark" | "light";
+  video?: boolean;
+  image?: string;
+}[] = [
+  { headline: hero.headline, accent: hero.accent, text: hero.text, tone: "dark", video: true },
+  {
+    eyebrow: "Raya IT group",
+    headline: "Every Layer of Your\nTransformation, In Sync",
+    accent: "In Sync",
+    text: "Specialist technology companies that design, build, secure and run every layer of your business technology, working together as one.",
+    tone: "light",
+    image: "/images/home/hero-slide-prism-v3.webp",
+  },
+  {
+    eyebrow: "Raya IT group",
+    headline: "Every Layer of Your\nTransformation, In Sync",
+    accent: "In Sync",
+    text: "Specialist technology companies that design, build, secure and run every layer of your business technology, working together as one.",
+    tone: "light",
+    image: "/images/home/hero-slide-orbit-v3.webp",
+  },
+];
+
 export const discover = {
   eyebrow: "WHO WE ARE",
   headline: "Your Technology Partner for What’s Next",

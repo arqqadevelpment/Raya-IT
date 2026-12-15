@@ -1,6 +1,6 @@
 import Image from "next/image";
 import FactsSection from "@/components/FactsSection";
-import HeroVideo from "@/components/HeroVideo";
+import HeroSlider from "@/components/HeroSlider";
 import HowWeDeliver from "@/components/HowWeDeliver";
 import IndustriesSlider from "@/components/IndustriesSlider";
 import ServicesOrbit from "@/components/ServicesOrbit";
@@ -15,7 +15,6 @@ import {
 import { ButtonLink, Container } from "@/components/ui";
 import {
   discover,
-  hero,
   industries,
   partners,
   services,
@@ -27,22 +26,8 @@ import { partnerLogos, type Partner } from "@/content/partners";
 export default function Home() {
   return (
     <>
-      {/* 01 — Hero: looping wave video background */}
-      <section className="relative isolate flex min-h-svh flex-col overflow-hidden bg-deep pt-[9.5rem] text-white">
-        <HeroVideo />
-
-        <Container className="relative flex flex-1 flex-col items-center justify-center py-24 text-center">
-          <SplitHeading
-            as="h1"
-            text={hero.headline}
-            delay={0.15}
-            className="whitespace-nowrap text-[clamp(1.6rem,6vw,4.5rem)] font-bold leading-[1.05] tracking-tight"
-          />
-          <Reveal delay={0.55} className="mx-auto mt-8 max-w-2xl">
-            <p className="text-lg leading-relaxed text-white/75">{hero.text}</p>
-          </Reveal>
-        </Container>
-      </section>
+      {/* 01 — Hero slider: video, then two image slides */}
+      <HeroSlider />
 
       {/* 02 — Discover Raya IT: city-of-light artwork on the right, copy on the left */}
       <section className="relative overflow-hidden bg-gradient-to-b from-white to-[#eaf3fd] pb-24 pt-24 sm:pb-32 sm:pt-32">
