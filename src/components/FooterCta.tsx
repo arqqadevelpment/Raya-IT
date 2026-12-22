@@ -28,13 +28,14 @@ export default function FooterCta() {
 
   return (
     <>
-      {/* Home page: one long, soft vertical blend from the dark Partners section above, through a
-          dimmed blue, and back into navy at the very bottom (no band, no hard edge). Sits behind the
+      {/* Home page: one long, soft vertical blend from the Partners section above (it starts on the
+          colour Partners ends on), through a dimmed blue, and back into navy at the very bottom (no band, no hard edge). Sits behind the
           footer content (the footer is `isolate`). */}
       {pathname === "/" && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_45%_at_18%_32%,rgba(1,101,232,0.28),transparent_70%),linear-gradient(to_bottom,#000a3d_0%,#00104f_10%,#041a78_25%,#082593_42%,#071f86_58%,#031363_74%,#000c45_90%,#000a3d_100%)]"
+          data-home-blend=""
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_48%_at_18%_42%,rgba(1,101,232,0.22),rgba(1,101,232,0.12)_35%,rgba(1,101,232,0.03)_60%,transparent_75%),linear-gradient(to_bottom,#000e52_0%,#000f57_8%,#011263_18%,#031772_29%,#051c7f_40%,#051b7d_50%,#03166c_64%,#011058_78%,#000c47_90%,#000a3d_100%)]"
         />
       )}
       <section className="relative overflow-hidden">

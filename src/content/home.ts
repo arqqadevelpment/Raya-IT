@@ -105,7 +105,7 @@ const serviceDescriptions = [
 export const services = {
   eyebrow: "OUR SERVICES",
   headline: "Expertise Beyond Implementation",
-  accent: "Beyond Implementation",
+  accent: "Implementation",
   text: "Our specialized teams support technology initiatives from planning and delivery to optimization and day-to-day operations, helping organizations achieve performance, continuity, and lasting value from their investments.",
   cardCta: "Explore Service",
   cta: { label: "View All Services", href: `/services/${serviceItems[0].slug}` },
@@ -132,6 +132,7 @@ const industryCopy: [string, string][] = [
 ];
 
 // "How we deliver": four-step carousel shown above Services (copy supplied by the client).
+// Images: 1920x720, artwork on the right, edges fading into the section blue (#2360c2).
 export const deliver = {
   eyebrow: "How we deliver",
   headline: "Strategize, Build, Secure, Run",
@@ -139,22 +140,22 @@ export const deliver = {
     {
       title: "Strategize",
       text: "Advisory, assessments and roadmaps that start from your business goals.",
-      image: "/images/home/deliver-strategy.webp",
+      image: "/images/home/deliver-strategy-v2.webp",
     },
     {
       title: "Build",
       text: "Our companies design, implement and integrate, within a unified stack of Raya in Sync.",
-      image: "/images/home/deliver-build.webp",
+      image: "/images/home/deliver-build-v2.webp",
     },
     {
       title: "Secure",
       text: "Security and compliance built into every layer.",
-      image: "/images/home/deliver-secure.webp",
+      image: "/images/home/deliver-secure-v3.webp",
     },
     {
       title: "Run",
       text: "Managed services and continuous improvement under clear SLAs.",
-      image: "/images/home/deliver-run.webp",
+      image: "/images/home/deliver-run-v2.webp",
     },
   ],
 };

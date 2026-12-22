@@ -8,7 +8,9 @@ import { footer } from "@/content/home";
 
 export default function Footer() {
   return (
-    <footer className="relative isolate overflow-hidden bg-gradient-to-br from-electric via-navy to-deep text-white">
+    // -mt-px and the plain base colour on the home page (which paints its own blend, see FooterCta) keep a
+    // hairline from showing at the join with the section above on fractional heights.
+    <footer className="relative isolate -mt-px overflow-hidden bg-gradient-to-br from-electric via-navy to-deep text-white has-[[data-home-blend]]:bg-[#000e52] has-[[data-home-blend]]:bg-none">
 
       <FooterCta />
 

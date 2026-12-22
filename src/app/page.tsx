@@ -93,18 +93,19 @@ export default function Home() {
       {/* 04b — Services (orbit: dot-mesh sphere with numbered service nodes) */}
       <section className="relative -mt-px overflow-hidden bg-[linear-gradient(to_bottom,#2460c0_0%,#2060c4_20%,#1d5ac6_45%,#1955ca_75%,#1650cc_100%)] py-24 text-white sm:py-32" id="services">
         <Container className="relative">
-          <div className="mx-auto max-w-3xl text-center">
-            <Reveal>
-              <p className="text-xl text-white/70">{services.eyebrow}</p>
-            </Reveal>
+          {/* Same header layout as Solutions: tag, then title on the left with the text level with it on the right */}
+          <Reveal>
+            <p className="text-xl text-white/70">{services.eyebrow}</p>
+          </Reveal>
+          <div className="mt-5 grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-start">
             <SplitHeading
               text={services.headline}
               accent={services.accent}
-              accentClassName="text-white"
-              className="mt-6 text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl"
+              accentClassName="text-sky"
+              className="text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl"
             />
             <Reveal delay={0.15}>
-              <p className="mt-6 text-lg leading-relaxed text-white/80">{services.text}</p>
+              <p className="text-lg leading-relaxed text-white/80">{services.text}</p>
             </Reveal>
           </div>
           <div className="mt-20 sm:mt-24 lg:mt-36">
@@ -183,7 +184,7 @@ export default function Home() {
       </section>
 
       {/* 07 — Partners */}
-      <section className="bg-gradient-to-b from-[#000f58] to-deep py-24 text-white sm:py-32" id="partners">
+      <section className="bg-gradient-to-b from-[#000f58] to-[#000e52] py-24 text-white sm:py-32" id="partners">
         <Container>
           <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-start">
             <div>

@@ -195,18 +195,41 @@ export default function Header() {
     };
   }, []);
 
+  // The top bar shows only over the hero (the first section of every page). Once the hero has scrolled up behind
+  // the header it slides away, and stays away in both scroll directions until the hero is back.
+  const [topHidden, setTopHidden] = useState(false);
+  useEffect(() => {
+    const update = () => {
+      const hero = document.querySelector("#main section");
+      setTopHidden(!!hero && window.scrollY > 0 && hero.getBoundingClientRect().bottom <= 148);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [pathname]);
+
   const isActive = (slug: string) => pathname.startsWith(`/${slug}`);
   const current = menu.find((g) => g.slug === open);
 
   return (
     // h-0 sticky shell: the floating pill overlays the page's first section instead of pushing it down.
-    <header ref={ref} onMouseLeave={() => setOpen(null)} className="sticky top-0 z-50 h-0">
+    <header
+      ref={ref}
+      onMouseLeave={() => setOpen(null)}
+      className={`sticky top-0 z-50 h-0 transition-transform duration-300 ease-out motion-reduce:transition-none ${
+        topHidden ? "-translate-y-12" : ""
+      }`}
+    >
       {/* Full-width frosted-glass bar behind the links, with a thin line along its bottom edge. */}
       <div
         aria-hidden="true"
         className="absolute inset-x-0 top-0 h-[148px] border-b border-white/20 bg-gradient-to-b from-navy/85 to-navy/65 shadow-[0_8px_32px_-12px_rgba(0,10,61,0.5),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-xl backdrop-saturate-150"
       />
-      <div className="relative z-[60]" onMouseEnter={() => setOpen(null)}>
+      <div className="relative z-[60]" inert={topHidden} onMouseEnter={() => setOpen(null)}>
         <TopBar />
       </div>
       <div className="absolute inset-x-0 top-16">
@@ -249,15 +272,6 @@ export default function Header() {
                 );
               })}
             </nav>
-
-            <div className="hidden items-center gap-2 lg:flex">
-              <Link
-                href="/contact/technical-support"
-                className={`${pill} btn-glow max-xl:hidden`}
-              >
-                Technical Support
-              </Link>
-            </div>
 
             <button
               type="button"
@@ -330,12 +344,6 @@ export default function Header() {
                   </li>
                 ))}
                 <li className="flex flex-col gap-2 py-4">
-                  <Link
-                    href="/contact/technical-support"
-                    className={`${pill} btn-glow`}
-                  >
-                    Technical Support
-                  </Link>
                   <Link href="/contact" className={`${pill} btn-glow py-3`}>
                     Contact Us
                     <ArrowRight size={16} aria-hidden="true" />

@@ -1,6 +1,6 @@
 "use client";
 
-// "How we deliver": a full-height carousel, one step at a time (Strategy / Build / Secure / Run).
+// "How we deliver": a carousel, one step at a time (Strategy / Build / Secure / Run).
 // Structure and motion follow the Trust Signals slider on arqqa.net: eyebrow, a big
 // headline, a short line, a small gradient rule, previous / next buttons, progress dots (the active
 // one fills while the slide autoplays), crossfading backgrounds with a slow zoom, and text that
@@ -13,6 +13,11 @@ import { Container } from "./ui";
 import { deliver } from "@/content/home";
 
 const SLIDE_MS = 6500;
+
+// Fades the slides out at the top and bottom edge so the section blends into its neighbours (no seam). The stops are
+// eased on purpose: a straight ramp shows a band where it starts.
+const EDGE_FADE =
+  "[mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.03)_4%,rgba(0,0,0,0.12)_8%,rgba(0,0,0,0.32)_13%,rgba(0,0,0,0.6)_18%,rgba(0,0,0,0.85)_24%,black_32%,black_70%,rgba(0,0,0,0.85)_77%,rgba(0,0,0,0.6)_83%,rgba(0,0,0,0.32)_88%,rgba(0,0,0,0.12)_93%,rgba(0,0,0,0.03)_97%,transparent_100%)]";
 
 // One soft light pool per step; it crossfades and zooms slowly behind the text.
 const glows = [
@@ -40,13 +45,10 @@ export default function HowWeDeliver() {
       onFocus={(e) => e.target.matches(":focus-visible") && setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      {/* crossfading backgrounds (1.1s) with a slow zoom on the active one. They fade out at the top
-          and bottom edge so the section blends into the gradient of its neighbours (no seam). The mask
-          stops are eased on purpose: a straight ramp shows a band where it starts.
-          Per-step photos will replace these soft light pools. */}
+      {/* crossfading backgrounds (1.1s) with a slow zoom on the active one. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.04)_9%,rgba(0,0,0,0.16)_18%,rgba(0,0,0,0.48)_29%,rgba(0,0,0,0.84)_39%,black_48%,black_54%,rgba(0,0,0,0.84)_63%,rgba(0,0,0,0.48)_73%,rgba(0,0,0,0.16)_84%,rgba(0,0,0,0.04)_92%,transparent_100%)]"
+        className="absolute inset-x-0 inset-y-0.5"
       >
       {steps.map((st, k) => {
         const on = k === i;
@@ -54,7 +56,7 @@ export default function HowWeDeliver() {
         return (
           <div
             key={st.title}
-            className="absolute inset-0 transition-opacity duration-[1100ms]"
+            className={`absolute inset-0 transition-opacity duration-[1100ms] ${EDGE_FADE}`}
             style={{ opacity: on ? 1 : 0 }}
           >
             <div
@@ -73,10 +75,9 @@ export default function HowWeDeliver() {
                     fill
                     unoptimized
                     sizes="100vw"
-                    className="select-none object-cover object-center"
+                    // Phones: the text sits on top of the artwork, so it is dimmed there to stay readable.
+                    className="select-none object-cover object-center max-md:opacity-45"
                   />
-                  {/* keeps the text on the left readable over the light glass shapes */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#1650cc]/70 via-[#1650cc]/25 to-transparent" />
                 </>
               )}
             </div>
@@ -85,12 +86,18 @@ export default function HowWeDeliver() {
       })}
       </div>
 
-      <Container className="relative flex min-h-[38rem] items-center py-24 sm:min-h-[44rem] lg:h-[88svh]">
-        <div className="max-w-xl" role="region" aria-roledescription="carousel" aria-label={deliver.eyebrow}>
+      {/* The browser can leave the slides' very first and last pixel row unfaded when the section sits on a fraction of
+          a pixel. The slides sit 2px inside the section, and these strips in its own edge colours hide that hairline. */}
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-[#2b66bd]" />
+      <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 bg-[#2460c0]" />
+
+      {/* 37.5vw = the 8:3 shape of the slide images, so they show uncropped */}
+      <Container className="relative flex min-h-[30rem] items-center py-16 lg:h-[37.5vw] lg:max-h-[45rem] lg:min-h-[32rem]">
+        <div className="max-w-xl md:max-w-[19rem] lg:max-w-[22rem] xl:max-w-md" role="region" aria-roledescription="carousel" aria-label={deliver.eyebrow}>
           {/* the slide: re-keyed so the entrance animation replays on every change */}
           <div key={i} aria-live="polite">
             <p
-              className="deliver-anim text-base font-light uppercase tracking-[0.3em] text-white/75"
+              className="deliver-anim text-xl uppercase text-white/70"
               style={{ animation: "deliver-in 0.7s cubic-bezier(0.22,1,0.36,1) 0.1s both" }}
             >
               {deliver.eyebrow}

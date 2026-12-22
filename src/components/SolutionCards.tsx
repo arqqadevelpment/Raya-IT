@@ -79,19 +79,17 @@ export default function SolutionsGrid({
 
   return (
     <>
-      {/* Header: tag + title on the left, intro text on the right */}
-      <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-start">
-        <div>
-          <Reveal>
-            <p className="text-xl text-ink/55">{eyebrow}</p>
-          </Reveal>
-          <SplitHeading
-            text={headline}
-            accent={accent}
-            accentClassName="text-electric"
-            className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight text-navy sm:text-5xl"
-          />
-        </div>
+      {/* Header: tag on its own row, then title on the left with the intro text level with it on the right */}
+      <Reveal>
+        <p className="text-xl text-ink/55">{eyebrow}</p>
+      </Reveal>
+      <div className="mt-5 grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-start">
+        <SplitHeading
+          text={headline}
+          accent={accent}
+          accentClassName="text-electric"
+          className="text-4xl font-bold leading-[1.1] tracking-tight text-navy sm:text-5xl"
+        />
         <Reveal delay={0.15}>
           <p className="text-lg leading-relaxed text-ink/70">{text}</p>
         </Reveal>
