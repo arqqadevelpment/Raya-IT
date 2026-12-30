@@ -7,7 +7,7 @@ https://raya-it.net. Animation / UI reference: Protexy. Follow the style below s
 @AGENTS.md
 
 ## Stack
-- **Next.js 16.4** (Turbopack, **Cache Components**), React 19, TypeScript, **Tailwind v4**, `motion/react`, `lucide-react`.
+- **Next.js 16.5** (Turbopack, **Cache Components**), React 19, TypeScript, **Tailwind v4**, `motion/react`, `lucide-react`.
 - **This is not the Next.js you know.** Before writing framework code read the relevant guide in
   `node_modules/next/dist/docs/`. Cache Components rules that already bit us: no `new Date()` /
   `Math.random()` in server components; runtime data needs `<Suspense>`.
