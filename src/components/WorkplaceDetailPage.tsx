@@ -1,11 +1,7 @@
 import Image from "next/image";
 import {
   Award,
-  Building2,
   Check,
-  Cog,
-  Headset,
-  MessagesSquare,
   MousePointerClick,
   PiggyBank,
   SmilePlus,
@@ -14,41 +10,19 @@ import {
   Wrench,
   Zap,
   MonitorCog,
-  MonitorPlay,
-  Network,
-  ParkingCircle,
-  Presentation,
-  Radar,
   ShieldCheck,
-  Speaker,
-  Tv,
-  Video,
   type LucideIcon,
 } from "lucide-react";
 import CardFill from "@/components/CardFill";
+import ComponentsRing from "@/components/ComponentsRing";
 import UseCasesSlider from "@/components/UseCasesSlider";
 import { Card } from "@/components/IndustriesSlider";
 import PageHero from "@/components/PageHero";
 import { Reveal, SplitHeading } from "@/components/motion";
 import { Container, darkToFooter, turnToDark } from "@/components/ui";
 import { industries } from "@/content/home";
+import { componentIcons } from "@/components/workplace-icons";
 import type { WorkplaceDetail } from "@/content/digital-workplace";
-
-const icons: Record<string, LucideIcon> = {
-  messages: MessagesSquare,
-  video: Video,
-  headset: Headset,
-  signage: MonitorPlay,
-  tv: Tv,
-  audiovisual: Speaker,
-  security: ShieldCheck,
-  command: Radar,
-  building: Building2,
-  smart: Network,
-  room: Presentation,
-  automation: Cog,
-  parking: ParkingCircle,
-};
 
 const valueIcons: Record<string, LucideIcon> = {
   award: Award,
@@ -75,6 +49,18 @@ export default function WorkplaceDetailPage({ d }: { d: WorkplaceDetail }) {
     const hit = industries.items.find((i) => i.title.toLowerCase().includes(key));
     return hit ? [hit] : [];
   });
+
+  const componentsHeading = (
+    <>
+      <p className="text-base text-ink/65">Solution</p>
+      <SplitHeading
+        text={d.componentsTitle}
+        accent={d.componentsTitle.split(" ").slice(-1)[0]}
+        accentClassName="text-electric"
+        className="mt-3 text-4xl font-bold leading-[1.1] tracking-tight text-navy sm:text-5xl"
+      />
+    </>
+  );
 
   return (
     <>
@@ -135,35 +121,37 @@ export default function WorkplaceDetailPage({ d }: { d: WorkplaceDetail }) {
         className={`relative -mt-0.5 py-20 sm:py-28 ${d.useCases ? "bg-gradient-to-b from-[#f1f7fd] to-[#e2eefb]" : turnToDark}`}
       >
         <Container>
-          <p className="text-base text-ink/65">Solution</p>
-          <SplitHeading
-            text={d.componentsTitle}
-            accentClassName="text-electric"
-            className="mt-3 text-4xl font-bold leading-[1.1] tracking-tight text-navy sm:text-5xl"
-          />
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {d.components.map((c, i) => (
-              <li key={c.title}>
-                <Reveal delay={(i % 3) * 0.08} className="h-full">
-                  <div className={card}>
-                    <CardFill />
-                    <div className="relative flex items-center justify-between">
-                      {(() => {
-                        const Icon = (c.icon && icons[c.icon]) || MonitorCog;
-                        return (
-                          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-electric to-navy text-white shadow-[0_10px_24px_-10px_rgba(1,101,232,0.7),inset_0_1px_0_rgba(255,255,255,0.35)] transition-[scale,background-color] duration-300 group-hover:scale-105 group-hover:bg-white/15 group-hover:bg-none">
-                            <Icon size={26} strokeWidth={1.6} aria-hidden="true" />
-                          </span>
-                        );
-                      })()}
-                    </div>
-                    <h3 className="relative mt-6 text-xl font-semibold leading-snug text-navy transition-colors duration-300 group-hover:text-white">{c.title}</h3>
-                    {c.text && <p className="relative mt-3 text-sm leading-relaxed text-ink/75 transition-colors duration-300 group-hover:text-white/90">{c.text}</p>}
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
+          {/* List + icon ring when every component has a description; otherwise (Low Current) title cards. */}
+          {d.components.every((c) => c.text) ? (
+            <ComponentsRing items={d.components} heading={componentsHeading} />
+          ) : (
+            <>
+              {componentsHeading}
+              <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {d.components.map((c, i) => (
+                  <li key={c.title}>
+                    <Reveal delay={(i % 3) * 0.08} className="h-full">
+                      <div className={card}>
+                        <CardFill />
+                        <div className="relative flex items-center justify-between">
+                          {(() => {
+                            const Icon = (c.icon && componentIcons[c.icon]) || MonitorCog;
+                            return (
+                              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-electric to-navy text-white shadow-[0_10px_24px_-10px_rgba(1,101,232,0.7),inset_0_1px_0_rgba(255,255,255,0.35)] transition-[scale,background-color] duration-300 group-hover:scale-105 group-hover:bg-white/15 group-hover:bg-none">
+                                <Icon size={26} strokeWidth={1.6} aria-hidden="true" />
+                              </span>
+                            );
+                          })()}
+                        </div>
+                        <h3 className="relative mt-6 text-xl font-semibold leading-snug text-navy transition-colors duration-300 group-hover:text-white">{c.title}</h3>
+                        {c.text && <p className="relative mt-3 text-sm leading-relaxed text-ink/75 transition-colors duration-300 group-hover:text-white/90">{c.text}</p>}
+                      </div>
+                    </Reveal>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </Container>
       </section>
 

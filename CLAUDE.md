@@ -26,7 +26,7 @@ https://raya-it.net. Animation / UI reference: Protexy. Follow the style below s
   - `ui.tsx`: `Container`, `Eyebrow`, `ButtonLink`, `ReadMore`.
   - `PageHero`, `FooterCta` (client; hidden on `/contact*`; topic-aware on `/solutions/digital-workplace*`),
     `HeroVideo` (looping background video, tinted navy), `SolutionCards` (carousel), `ServicesOrbit` (centre video + numbered orbit),
-    `HowWeDeliver` (slider), `IndustriesSlider` (exports `Card`), `WorkplaceDetailPage`, `UseCasesSlider`, `AwardsGrid`, `DirectorCard`, `Header`, `Footer`, `FlagMark`.
+    `HowWeDeliver` (slider), `IndustriesSlider` (exports `Card`), `WorkplaceDetailPage`, `UseCasesSlider` (cards), `ComponentsRing` (Solution Components as a list + icon ring; needs a description per item), `AwardsGrid`, `DirectorCard`, `Header`, `Footer`, `FlagMark`.
 - Images: `public/images/<area>/...`. Prefer **webp**.
 
 ## Brand tokens (defined in `src/app/globals.css`)
@@ -58,6 +58,7 @@ Font: Inter Variable. Container: `max-w-page` (80rem) with `px-5 sm:px-8`.
   (`PixelReveal`, now unused) and a slide-in.
 - **By the numbers** (`FactsSection`, home): light, part of the continuous gradient, everything centred
   with a one-line title, three compact cards. The client rejected a dark, centred version.
+  **Key Facts** (About) uses the same layout and cards (`FactTile`, with `onBlue`) for its five facts, not the `CardFill` hover.
 - **Home Solutions cards**: light frosted glass, navy text, a blue fill that sweeps up on hover, four cards in view (2 tablet, 1 phone),
   arrows below on the right that loop. **No icons, no tags.**
 - **Fact / number cards** (Home, About): white or translucent white, thin electric lucide icon, numbers count up

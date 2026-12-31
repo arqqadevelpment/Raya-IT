@@ -91,14 +91,11 @@ export default function OurBusinessesPage() {
               </Reveal>
 
               <div className={flip ? "lg:order-1" : ""}>
-                <Reveal>
-                  <p className={`text-base ${dark ? "text-white/90" : "text-ink/60"}`}>{String(i + 1).padStart(2, "0")}</p>
-                </Reveal>
                 <SplitHeading
                   text={b.name}
                   accent={b.accent}
                   accentClassName={dark ? "text-white" : "text-electric"}
-                  className={`mt-4 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl ${dark ? "text-white" : "text-navy"}`}
+                  className={`text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl ${dark ? "text-white" : "text-navy"}`}
                 />
                 <div className={`mt-6 space-y-4 text-base leading-relaxed sm:text-lg ${dark ? "text-white/90" : "text-ink/80"}`}>
                   {b.paragraphs.map((p, k) => (

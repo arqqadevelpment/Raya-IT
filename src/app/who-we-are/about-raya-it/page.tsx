@@ -1,8 +1,8 @@
-import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Award, Building2, Eye, MapPin, Target, TrendingUp, Users, type LucideIcon } from "lucide-react";
+import { ArrowRight, Award, Building2, Eye, MapPin, Target, TrendingUp, Users } from "lucide-react";
 import CardFill from "@/components/CardFill";
+import { FactTile } from "@/components/FactsSection";
 import PageHero from "@/components/PageHero";
 import { JourneyTimeline, RegionNetwork } from "@/components/AboutVisuals";
 import {
@@ -12,6 +12,7 @@ import {
   SplitHeading,
 } from "@/components/motion";
 import { Container } from "@/components/ui";
+import { numbers } from "@/content/home";
 
 export const metadata: Metadata = { title: "About Raya IT" };
 
@@ -62,11 +63,9 @@ const sections = [
 const glassCard =
   "group relative overflow-hidden rounded-xl border bg-gradient-to-br from-white/50 via-[#b9d6ff]/30 to-[#5b96f5]/30 text-navy backdrop-blur-xl backdrop-saturate-150 transition-[transform,box-shadow] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:shadow-[0_22px_36px_-18px_rgba(0,23,128,0.6)]";
 
-// Edge of the glass: white on Vision / Mission, soft sky blue on Key Facts.
+// Edge of the glass.
 const whiteEdge =
   "border-white/60 shadow-[0_22px_30px_-30px_rgba(0,23,128,0.6),inset_0_1px_0_rgba(255,255,255,0.9),inset_0_0_28px_rgba(255,255,255,0.25)]";
-const skyEdge =
-  "border-sky/60 shadow-[0_22px_30px_-30px_rgba(0,23,128,0.6),inset_0_1px_0_rgba(255,255,255,0.3),inset_0_0_28px_rgba(255,255,255,0.12)]";
 
 function CardRule() {
   return (
@@ -74,31 +73,6 @@ function CardRule() {
       aria-hidden="true"
       className="relative mt-5 block h-px bg-navy/15 transition-colors duration-300 group-hover:bg-white/35"
     />
-  );
-}
-
-function FactCard({ Icon, label, children }: { Icon: LucideIcon; label: string; children: ReactNode }) {
-  return (
-    <div className={`${glassCard} ${skyEdge} flex flex-col p-6`}>
-      <dt className="relative z-10 order-2 mt-4 text-sm leading-snug text-ink/80 transition-colors duration-300 group-hover:text-white/85">
-        {label}
-      </dt>
-      <dd className="order-1 flex flex-1 flex-col">
-        <CardFill />
-        <Icon
-          size={36}
-          strokeWidth={1.5}
-          aria-hidden="true"
-          className="relative text-electric transition-colors duration-300 group-hover:text-white"
-        />
-        <span className="relative mt-8 block font-bold tracking-tight text-navy transition-colors duration-300 group-hover:text-white">
-          {children}
-        </span>
-        <span className="mt-auto block">
-          <CardRule />
-        </span>
-      </dd>
-    </div>
   );
 }
 
@@ -200,25 +174,31 @@ export default function AboutPage() {
       {/* Key Facts */}
       <section id="key-facts" className="relative -mt-0.5 scroll-mt-36 bg-[linear-gradient(to_bottom,#a9cbf1_0%,#8fb8eb_30%,#6a9ade_65%,#4a7fcc_100%)] py-20 sm:py-24">
         <Container>
-          <SplitHeading
-            text="Key Facts"
-            accent="Facts"
-            accentClassName="text-navy"
-            className="text-4xl font-bold leading-[1.1] tracking-tight text-navy sm:text-5xl"
-          />
-          <Reveal className="mt-12">
-            {/* Same glass cards; the numbers count up on scroll */}
-            <dl className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+          {/* Same centred layout and cards as "By the numbers" on the home page (copy shared with it). */}
+          <div className="text-center">
+            <Reveal>
+              <p className="text-xl uppercase text-ink/75">Key Facts</p>
+            </Reveal>
+            <SplitHeading
+              text={numbers.headline}
+              accent={numbers.accent}
+              accentClassName="text-navy"
+              className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight text-navy sm:text-5xl"
+            />
+            <Reveal delay={0.15}>
+              <p className="mx-auto mt-5 max-w-3xl text-balance text-lg leading-relaxed text-ink/85">{numbers.text}</p>
+            </Reveal>
+          </div>
+          <Reveal delay={0.1} className="mx-auto mt-10 max-w-6xl">
+            <dl className="flex flex-wrap justify-center gap-4 *:w-full sm:*:w-[calc((100%-2rem)/3)] lg:*:w-[calc((100%-4rem)/5)]">
               {facts.map(({ Icon, ...f }) => (
-                <FactCard key={f.label} Icon={Icon} label={f.label}>
-                  <span className="text-4xl">
-                    <Counter to={f.to} suffix={f.suffix} decimals={f.decimals} />
-                  </span>
-                </FactCard>
+                <FactTile key={f.label} Icon={Icon} label={f.label} onBlue>
+                  <Counter to={f.to} suffix={f.suffix} decimals={f.decimals} replay />
+                </FactTile>
               ))}
-              <FactCard Icon={MapPin} label="Geo Coverage">
-                <span className="text-2xl leading-snug">Egypt, Saudi Arabia &amp; GCC</span>
-              </FactCard>
+              <FactTile Icon={MapPin} label="Geo Coverage" onBlue>
+                <span className="block text-balance text-lg leading-5">Egypt, Saudi Arabia &amp; GCC</span>
+              </FactTile>
             </dl>
           </Reveal>
         </Container>
