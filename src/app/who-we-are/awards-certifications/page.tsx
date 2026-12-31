@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import AwardsGrid from "@/components/AwardsGrid";
 import PageHero from "@/components/PageHero";
 import { Counter, SplitHeading } from "@/components/motion";
-import { Container } from "@/components/ui";
+import { Container, pageGradient } from "@/components/ui";
 import { awards } from "@/content/awards";
 
 export const metadata: Metadata = { title: "Awards & Certifications" };
@@ -19,7 +19,7 @@ export default function AwardsPage() {
         video="/awards-hero.mp4"
       />
 
-      <section className="bg-white py-20 sm:py-28">
+      <section className={`${pageGradient} pb-32 pt-20 sm:pb-40 sm:pt-28`}>
         <Container>
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <SplitHeading

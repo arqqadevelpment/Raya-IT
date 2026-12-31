@@ -46,23 +46,23 @@ export default function DirectorCard({ d, index }: { d: Director; index: number 
   return (
     <Reveal delay={(index % 3) * 0.1}>
       <article className="group">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-mist">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
           <div className="absolute inset-0 transition-transform duration-700 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]">
             <DirectorPhoto d={d} sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw" />
           </div>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-deep/50 to-transparent" />
         </div>
 
-        <h3 className="mt-5 text-xl font-semibold tracking-tight text-navy">{d.name}</h3>
-        <p className="mt-1 text-sm font-medium text-electric">{d.role}</p>
-        <p className="text-sm text-ink/60">{d.org}</p>
+        <h3 className="mt-5 text-xl font-semibold tracking-tight text-white">{d.name}</h3>
+        <p className="mt-1 text-sm font-medium text-[#b5d9fb]">{d.role}</p>
+        <p className="text-sm text-white/75">{d.org}</p>
 
         <button
           type="button"
           aria-expanded={open}
           aria-controls={`bio-${d.slug}`}
           onClick={() => setOpen(!open)}
-          className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-electric"
+          className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-sky"
         >
           {open ? "Hide biography" : "Read biography"}
           <ChevronDown
@@ -78,7 +78,7 @@ export default function DirectorCard({ d, index }: { d: Director; index: number 
           }`}
         >
           <div className="overflow-hidden">
-            <div className="space-y-3 pt-4 text-sm leading-relaxed text-ink/70">
+            <div className="space-y-3 pt-4 text-sm leading-relaxed text-white/80">
               {d.bio.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}

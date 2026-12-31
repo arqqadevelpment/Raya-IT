@@ -13,6 +13,7 @@ import {
   Video,
   type LucideIcon,
 } from "lucide-react";
+import CardFill from "./CardFill";
 import type { DetailItem } from "@/content/digital-workplace";
 
 const icons: Record<string, LucideIcon> = {
@@ -98,16 +99,17 @@ export default function UseCasesSlider({
               key={u.title}
               className="w-[85%] shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
             >
-              <div className="group h-full rounded-2xl border border-mist bg-surface p-7 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-electric/40 hover:shadow-[0_18px_40px_-18px_rgba(1,101,232,0.45)]">
-                <div className="flex items-center justify-between">
-                  <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-electric to-navy text-white shadow-[0_10px_24px_-10px_rgba(1,101,232,0.7),inset_0_1px_0_rgba(255,255,255,0.35)] transition-transform duration-300 group-hover:scale-105">
+              <div className="group relative h-full overflow-hidden rounded-2xl border border-white/80 bg-white/65 p-7 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_22px_36px_-18px_rgba(0,23,128,0.6)]">
+                <CardFill />
+                <div className="relative flex items-center justify-between">
+                  <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-electric to-navy text-white shadow-[0_10px_24px_-10px_rgba(1,101,232,0.7),inset_0_1px_0_rgba(255,255,255,0.35)] transition-[scale,background-color] duration-300 group-hover:scale-105 group-hover:bg-white/15 group-hover:bg-none">
                     <Icon size={26} strokeWidth={1.6} aria-hidden="true" />
                   </span>
                 </div>
-                <h3 className="mt-6 text-xl font-semibold leading-snug text-navy">
+                <h3 className="relative mt-6 text-xl font-semibold leading-snug text-navy transition-colors duration-300 group-hover:text-white">
                   {u.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink/70">
+                <p className="relative mt-3 text-sm leading-relaxed text-ink/75 transition-colors duration-300 group-hover:text-white/90">
                   {u.text}
                 </p>
               </div>

@@ -44,10 +44,10 @@ export default function AwardsGrid({ awards }: { awards: Award[] }) {
               className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors duration-300 ${
                 active
                   ? "border-electric bg-electric text-white"
-                  : "border-mist bg-white text-ink/70 hover:border-electric/50 hover:text-electric"
+                  : "border-white/80 bg-white/75 text-ink/70 hover:border-electric/50 hover:text-electric"
               }`}
             >
-              {f.label} <span className={active ? "text-white/70" : "text-ink/40"}>{count}</span>
+              {f.label} <span className={active ? "text-white/70" : "text-ink/55"}>{count}</span>
             </button>
           );
         })}
@@ -64,7 +64,7 @@ export default function AwardsGrid({ awards }: { awards: Award[] }) {
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             >
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-mist bg-white transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-electric/40 hover:shadow-[0_18px_40px_-18px_rgba(1,101,232,0.45)]">
+              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/70 bg-white transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-electric/40 hover:shadow-[0_18px_40px_-18px_rgba(1,101,232,0.45)]">
                 <div className="relative aspect-[4/3] overflow-hidden bg-surface">
                   <Image
                     src={a.image}

@@ -17,14 +17,14 @@ export function JourneyTimeline() {
         <span className="relative z-10 h-4 w-4 shrink-0 rounded-full bg-electric ring-8 ring-electric/15" />
         <div className="relative mx-2 h-px flex-1 bg-navy/15">
           <motion.div
-            className="absolute inset-0 origin-left bg-gradient-to-r from-electric to-sky"
+            className="absolute inset-0 origin-left bg-gradient-to-r from-electric to-navy"
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true, margin: "0px 0px -80px 0px" }}
             transition={{ duration: 1.8, ease }}
           />
           {/* Intermediate milestones are not supplied yet. */}
-          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-mist bg-surface px-4 py-1.5 text-xs font-medium text-ink/55">
+          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-white/70 bg-[#e3eefb] px-4 py-1.5 text-xs font-medium text-ink/70">
             More milestones to be added
           </span>
         </div>
@@ -35,7 +35,7 @@ export function JourneyTimeline() {
         <div>
           <p className="text-5xl font-bold tracking-tight text-navy sm:text-6xl">1998</p>
           <p className="mt-3 text-lg font-semibold text-navy">Established</p>
-          <p className="mt-2 max-w-sm text-ink/65">
+          <p className="mt-2 max-w-sm text-ink/80">
             Founded with a vision to lead the information technology market through a dynamic portfolio.
           </p>
         </div>

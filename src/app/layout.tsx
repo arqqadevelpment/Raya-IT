@@ -26,7 +26,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <MotionProvider>
           <Header />
-          <main id="main" className="flex-1">
+          {/* Pages with the footer blend: on very tall screens the last section stretches down to the footer. */}
+          <main
+            id="main"
+            className="flex-1 [&:has(+footer_[data-home-blend])]:flex [&:has(+footer_[data-home-blend])]:flex-col [&:has(+footer_[data-home-blend])>section:last-of-type]:grow"
+          >
             {children}
           </main>
           <Footer />

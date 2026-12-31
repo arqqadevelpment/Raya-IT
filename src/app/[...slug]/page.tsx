@@ -4,8 +4,12 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import ScheduleMeeting from "@/components/ScheduleMeeting";
-import { Container } from "@/components/ui";
+import { Container, pageGradient } from "@/components/ui";
 import { allPages, findPage } from "@/lib/site-map";
+
+// Placeholder pages that already use the continuous page gradient (white to navy, into the footer blend). Their
+// "Schedule a Meeting" is the footer call to action (see FooterCta), like the finished pages beside them.
+const GRADIENT_PAGES = ["/solutions/digital-workplace/customer-experience"];
 
 type Params = { slug: string[] };
 
@@ -28,17 +32,19 @@ export default async function SitePage({ params }: { params: Promise<Params> }) 
   const page = findPage(`/${slug.join("/")}`);
   if (!page) notFound();
 
-  const showSchedule = page.path.startsWith("/solutions") || page.path.startsWith("/services");
+  const gradient = GRADIENT_PAGES.includes(page.path);
+  const showSchedule =
+    !gradient && (page.path.startsWith("/solutions") || page.path.startsWith("/services"));
 
   return (
     <>
       <PageHero title={page.title} eyebrow={page.groupTitle} trail={page.trail} />
 
       {page.sections.length > 0 && (
-        <nav aria-label="On this page" className="sticky top-[148px] z-30 border-b border-mist bg-white">
+        <nav aria-label="On this page" className={`sticky top-[100px] z-30 border-b ${gradient ? "border-white/10 bg-navy/85 backdrop-blur-xl" : "border-mist bg-white"}`}>
           <Container className="flex gap-6 overflow-x-auto py-3 text-sm font-medium">
             {page.sections.map((s) => (
-              <a key={s} href={`#${toId(s)}`} className="whitespace-nowrap text-navy hover:text-electric">
+              <a key={s} href={`#${toId(s)}`} className={`whitespace-nowrap ${gradient ? "text-white/85 hover:text-white" : "text-navy hover:text-electric"}`}>
                 {s}
               </a>
             ))}
@@ -46,6 +52,7 @@ export default async function SitePage({ params }: { params: Promise<Params> }) 
         </nav>
       )}
 
+      <section className={gradient ? `${pageGradient} pb-44` : undefined}>
       <Container className="py-16">
         {page.children.length > 0 && (
           <div className="mb-16">
@@ -74,7 +81,7 @@ export default async function SitePage({ params }: { params: Promise<Params> }) 
             {page.sections.map((s) => (
               <section key={s} id={toId(s)} className="scroll-mt-48">
                 <h2 className="text-2xl font-bold text-navy">{s}</h2>
-                <Placeholder />
+                <Placeholder glass={gradient} />
               </section>
             ))}
           </div>
@@ -82,6 +89,7 @@ export default async function SitePage({ params }: { params: Promise<Params> }) 
           page.children.length === 0 && <Placeholder />
         )}
       </Container>
+      </section>
 
       {showSchedule && <ScheduleMeeting topic={page.title} />}
     </>
@@ -90,9 +98,9 @@ export default async function SitePage({ params }: { params: Promise<Params> }) 
 
 const toId = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
-function Placeholder() {
+function Placeholder({ glass = false }: { glass?: boolean }) {
   return (
-    <p className="mt-4 rounded-lg border border-dashed border-grey/60 bg-surface p-6 text-sm text-ink/60">
+    <p className={`mt-4 rounded-lg border border-dashed p-6 text-sm ${glass ? "border-white bg-white/70 text-ink/75" : "border-grey/60 bg-surface text-ink/60"}`}>
       Content to be provided.
     </p>
   );

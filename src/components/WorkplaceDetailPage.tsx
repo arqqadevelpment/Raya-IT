@@ -25,11 +25,12 @@ import {
   Video,
   type LucideIcon,
 } from "lucide-react";
+import CardFill from "@/components/CardFill";
 import UseCasesSlider from "@/components/UseCasesSlider";
 import { Card } from "@/components/IndustriesSlider";
 import PageHero from "@/components/PageHero";
-import { ParallaxBg, Reveal, SplitHeading } from "@/components/motion";
-import { Container } from "@/components/ui";
+import { Reveal, SplitHeading } from "@/components/motion";
+import { Container, darkToFooter, turnToDark } from "@/components/ui";
 import { industries } from "@/content/home";
 import type { WorkplaceDetail } from "@/content/digital-workplace";
 
@@ -62,8 +63,11 @@ const valueIcons: Record<string, LucideIcon> = {
 };
 
 const card =
-  "group h-full rounded-2xl border border-white/15 bg-deep/70 p-6 backdrop-blur-md transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-sky/60 hover:shadow-[0_18px_40px_-18px_rgba(137,193,240,0.45)]";
+  "group relative h-full overflow-hidden rounded-2xl border border-white/80 bg-white/65 p-6 backdrop-blur-md transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_22px_36px_-18px_rgba(0,23,128,0.6)]";
 
+// The page is one continuous gradient (white, light blue, navy) into the footer blend. Each section starts on the
+// colour the one above ends with. The soft turn to dark is in the last light section: Use Cases, or Components
+// when a solution has no use cases.
 export default function WorkplaceDetailPage({ d }: { d: WorkplaceDetail }) {
   // Only the sectors listed for this solution (matched to the home page's industry cards).
   const cards = d.industries.flatMap((name) => {
@@ -83,7 +87,9 @@ export default function WorkplaceDetailPage({ d }: { d: WorkplaceDetail }) {
       />
 
       {/* Introduction */}
-      <section className="bg-white py-20 sm:py-28">
+      <section
+        className={`bg-gradient-to-b from-white py-20 sm:py-28 ${d.useCases ? "to-[#f1f7fd]" : "to-[#e2eefb]"}`}
+      >
         <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <p className="text-base text-ink/60">Introduction</p>
@@ -125,41 +131,34 @@ export default function WorkplaceDetailPage({ d }: { d: WorkplaceDetail }) {
       </section>
 
       {/* Components */}
-      <section className="relative overflow-hidden bg-deep py-20 sm:py-28">
-        <ParallaxBg strength={14}>
-          <Image
-            src="/images/workplace/components-bg.webp"
-            alt=""
-            fill
-            unoptimized
-            sizes="100vw"
-            className="object-cover"
-          />
-        </ParallaxBg>
-        <div className="absolute inset-0 bg-deep/60" />
-        <Container className="relative">
-          <p className="text-base text-white/70">Solution</p>
+      <section
+        className={`relative -mt-0.5 py-20 sm:py-28 ${d.useCases ? "bg-gradient-to-b from-[#f1f7fd] to-[#e2eefb]" : turnToDark}`}
+      >
+        <Container>
+          <p className="text-base text-ink/65">Solution</p>
           <SplitHeading
             text={d.componentsTitle}
-            className="mt-3 text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl"
+            accentClassName="text-electric"
+            className="mt-3 text-4xl font-bold leading-[1.1] tracking-tight text-navy sm:text-5xl"
           />
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {d.components.map((c, i) => (
               <li key={c.title}>
                 <Reveal delay={(i % 3) * 0.08} className="h-full">
                   <div className={card}>
-                    <div className="flex items-center justify-between">
+                    <CardFill />
+                    <div className="relative flex items-center justify-between">
                       {(() => {
                         const Icon = (c.icon && icons[c.icon]) || MonitorCog;
                         return (
-                          <span className="grid h-14 w-14 place-items-center rounded-2xl border border-white/25 bg-white/15 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-md transition-transform duration-300 group-hover:scale-105">
+                          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-electric to-navy text-white shadow-[0_10px_24px_-10px_rgba(1,101,232,0.7),inset_0_1px_0_rgba(255,255,255,0.35)] transition-[scale,background-color] duration-300 group-hover:scale-105 group-hover:bg-white/15 group-hover:bg-none">
                             <Icon size={26} strokeWidth={1.6} aria-hidden="true" />
                           </span>
                         );
                       })()}
                     </div>
-                    <h3 className="mt-6 text-xl font-semibold leading-snug text-white">{c.title}</h3>
-                    {c.text && <p className="mt-3 text-sm leading-relaxed text-white/75">{c.text}</p>}
+                    <h3 className="relative mt-6 text-xl font-semibold leading-snug text-navy transition-colors duration-300 group-hover:text-white">{c.title}</h3>
+                    {c.text && <p className="relative mt-3 text-sm leading-relaxed text-ink/75 transition-colors duration-300 group-hover:text-white/90">{c.text}</p>}
                   </div>
                 </Reveal>
               </li>
@@ -169,13 +168,14 @@ export default function WorkplaceDetailPage({ d }: { d: WorkplaceDetail }) {
       </section>
 
       {d.useCases && (
-        <section className="bg-white py-20 sm:py-28">
-          <Container>
+        <section className={`relative -mt-0.5 py-20 sm:py-28 ${turnToDark}`}>
+          {/* -mb-8 cancels the slider's own bottom padding (room for the card shadows). */}
+          <Container className="-mb-8">
             <UseCasesSlider
               items={d.useCases}
               heading={
                 <>
-                  <p className="text-base text-ink/60">Use Cases</p>
+                  <p className="text-base text-ink/65">Use Cases</p>
                   <SplitHeading
                     text="Use Cases"
                     accent="Cases"
@@ -190,25 +190,24 @@ export default function WorkplaceDetailPage({ d }: { d: WorkplaceDetail }) {
       )}
 
       {d.value && (
-        <section className="relative overflow-hidden bg-deep py-20 sm:py-28">
+        <section className="relative -mt-0.5 overflow-hidden bg-[linear-gradient(to_bottom,#5a8ad2_0,#4a7cc9_4rem,#3b6dbf_8rem,#2d5fb5_12rem,#204faa_16rem,#153fa0_20rem,#0a2f96_24rem,#04228a_28rem,#001780_35rem,#001780_100%)] py-20 sm:py-28">
           <Image
+            /* Faint, and faded out at the top and bottom, so the page gradient runs through it. */
             src="/images/workplace/added-value-bg.webp"
             alt=""
             fill
             unoptimized
             aria-hidden="true"
             sizes="100vw"
-            className="object-cover object-[78%_center]"
+            className="object-cover object-[78%_center] opacity-30 [mask-image:linear-gradient(to_bottom,transparent_8%,black_45%,black_60%,transparent)]"
           />
-          {/* Darkens the photo so the two text columns stay readable. */}
-          <div className="absolute inset-0 bg-deep/70" />
           <Container className="relative">
             <div>
-              <p className="text-base text-white/70">Why Raya</p>
+              <p className="text-base text-white">Why Raya</p>
               <SplitHeading
                 text={d.valueTitle ?? "Raya Added Value"}
                 accent="Added Value"
-                accentClassName="text-sky"
+                accentClassName="text-white"
                 className="mt-3 text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl"
               />
               <ul className="mt-12 grid gap-x-14 gap-y-8 md:grid-cols-2">
@@ -224,7 +223,7 @@ export default function WorkplaceDetailPage({ d }: { d: WorkplaceDetail }) {
                           <div>
                             {v.title && <h3 className="text-lg font-semibold text-white">{v.title}</h3>}
                             {v.text && (
-                              <p className={`${v.title ? "mt-1" : ""} text-base leading-relaxed text-white/80`}>
+                              <p className={`${v.title ? "mt-1" : ""} text-base leading-relaxed text-white/90`}>
                                 {v.text}
                               </p>
                             )}
@@ -241,19 +240,21 @@ export default function WorkplaceDetailPage({ d }: { d: WorkplaceDetail }) {
       )}
 
       {/* Industries: the home page's industry cards, limited to the sectors this solution serves */}
-      <section className="bg-white py-20 sm:py-28">
+      <section
+        className={`relative -mt-0.5 py-20 sm:py-28 ${d.value ? "bg-gradient-to-b from-[#001780] to-[#000e52] text-white" : darkToFooter}`}
+      >
         <Container>
           <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
             <div>
               <SplitHeading
                 text={"Industries \n we serve"}
                 accent="serve"
-                accentClassName="text-electric"
-                className="text-4xl font-bold leading-[1.1] tracking-tight text-navy sm:text-5xl"
+                accentClassName="text-white"
+                className="text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl"
               />
             </div>
             <Reveal delay={0.15}>
-              <p className="text-lg leading-relaxed text-ink/70">{industries.text}</p>
+              <p className="text-lg leading-relaxed text-white/95">{industries.text}</p>
             </Reveal>
           </div>
         </Container>

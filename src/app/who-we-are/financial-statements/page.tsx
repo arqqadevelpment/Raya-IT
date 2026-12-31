@@ -3,7 +3,7 @@ import { ArrowUpRight, FileText } from "lucide-react";
 import FlagMark from "@/components/FlagMark";
 import PageHero from "@/components/PageHero";
 import { Reveal, SplitHeading } from "@/components/motion";
-import { Container } from "@/components/ui";
+import { Container, pageGradient } from "@/components/ui";
 import { financialIntro, statements } from "@/content/financial";
 
 export const metadata: Metadata = { title: "Financial Statements" };
@@ -17,7 +17,7 @@ export default function FinancialStatementsPage() {
         video="/financial-hero.mp4"
       />
 
-      <section className="bg-white py-20 sm:py-28">
+      <section className={`${pageGradient} pb-32 pt-20 sm:pb-40 sm:pt-28`}>
         <Container>
           <SplitHeading
             text={financialIntro}
@@ -35,7 +35,7 @@ export default function FinancialStatementsPage() {
                     href={s.file}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group relative flex h-full min-h-[18rem] flex-col overflow-hidden rounded-2xl border border-mist bg-surface p-7 transition-[transform,box-shadow] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:shadow-[0_28px_60px_-24px_rgba(1,101,232,0.65)]"
+                    className="group relative flex h-full min-h-[18rem] flex-col overflow-hidden rounded-2xl border border-white/70 bg-white/80 p-7 transition-[transform,box-shadow] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:shadow-[0_28px_60px_-24px_rgba(1,101,232,0.65)]"
                   >
                     <span
                       aria-hidden="true"

@@ -12,8 +12,14 @@ import { footer } from "@/content/home";
 const WORKPLACE_TOPICS: Record<string, string> = {
   "/solutions/digital-workplace": "Digital Workplace Solutions",
   "/solutions/digital-workplace/collaboration": "Collaboration Solutions",
+  "/solutions/digital-workplace/customer-experience": "Customer Experience",
   "/solutions/digital-workplace/integrated-low-current": "Integrated Low Current",
 };
+
+// Pages that are one continuous gradient running into the footer: home, everything under Who We Are, and the
+// Digital Workplace Solutions pages.
+const isBlendPage = (pathname: string) =>
+  pathname === "/" || pathname.startsWith("/solutions/digital-workplace") || pathname.startsWith("/who-we-are/");
 
 export default function FooterCta() {
   const pathname = usePathname();
@@ -28,10 +34,10 @@ export default function FooterCta() {
 
   return (
     <>
-      {/* Home page: one long, soft vertical blend from the Partners section above (it starts on the
-          colour Partners ends on), through a dimmed blue, and back into navy at the very bottom (no band, no hard edge). Sits behind the
+      {/* Continuous-gradient pages: one long, soft vertical blend from the section above (it starts on the
+          colour that section ends on, #000e52), through a dimmed blue, and back into navy at the very bottom (no band, no hard edge). Sits behind the
           footer content (the footer is `isolate`). */}
-      {pathname === "/" && (
+      {isBlendPage(pathname) && (
         <div
           aria-hidden="true"
           data-home-blend=""

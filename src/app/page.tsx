@@ -74,7 +74,7 @@ export default function Home() {
       <FactsSection />
 
       {/* 03 — Solutions */}
-      <section className="relative overflow-hidden bg-[linear-gradient(to_bottom,#eaf3fd_0%,#d2e4f8_16%,#a9cbf1_34%,#7eace6_52%,#568ad3_68%,#3d74c4_82%,#3069c0_92%,#2b66bd_100%)] py-24 sm:py-32" id="solutions">
+      <section className="relative overflow-hidden bg-[linear-gradient(to_bottom,#eaf3fd_0%,#e6f0fc_8%,#d9e8f9_16%,#c4dbf6_24%,#a6c9f0_34%,#8bb5e9_44%,#72a2e0_54%,#5b8ed5_64%,#467cc9_74%,#3870c3_82%,#2e68bf_91%,#2b66bd_100%)] py-24 sm:py-32" id="solutions">
         <Container className="relative">
           <SolutionsGrid
             eyebrow={solutions.eyebrow}

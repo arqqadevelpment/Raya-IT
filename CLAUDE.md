@@ -49,6 +49,13 @@ Font: Inter Variable. Container: `max-w-page` (80rem) with `px-5 sm:px-8`.
 - **Home page is one continuous gradient** (white → mid-blue → navy → deep). Each section starts on the colour the one
   above ends with; keep it seamless (no bands or hard edges) when adding or editing a section. The footer has its own
   matching blend on `/`.
+- **Every Who We Are and Digital Workplace page is one continuous gradient too** (white → light blue → mid-blue → navy → footer blend), same rules
+  as home. They run into the footer blend (`isBlendPage` in `FooterCta`), so each must end on `#000e52`. Single-section pages
+  use `pageGradient` (`ui.tsx`); multi-section ones `turnToDark` + `darkToFooter` (`ui.tsx`). The client wants the turn from
+  light to dark soft and gradual: spread it behind the content of several sections, never packed into the gap between two.
+- **Card hover** (About, Digital Workplace cards): `CardFill`, a blue fill with the emblem that sweeps up; text turns white.
+- **Image animation**: keep it simple, a soft fade-up (`Reveal`). The client dropped both the triangle mosaic
+  (`PixelReveal`, now unused) and a slide-in.
 - **By the numbers** (`FactsSection`, home): light, part of the continuous gradient, everything centred
   with a one-line title, three compact cards. The client rejected a dark, centred version.
 - **Home Solutions cards**: light frosted glass, navy text, a blue fill that sweeps up on hover, four cards in view (2 tablet, 1 phone),
@@ -66,7 +73,7 @@ Font: Inter Variable. Container: `max-w-page` (80rem) with `px-5 sm:px-8`.
 - **Backgrounds**: image sections use `ParallaxBg` + a `bg-deep/xx` overlay; keep text readable.
 - **Emblem (`FlagMark`)** must never be cropped: place it fully inside its container (not with negative offsets) and
   below the header bar in `PageHero`.
-- **Inner light pages alternate** `bg-white` / `bg-surface`. CTA at the bottom of pages comes from `FooterCta`.
+- **Other inner light pages alternate** `bg-white` / `bg-surface`. CTA at the bottom of pages comes from `FooterCta`.
 - **Copy**: reduce long text when asked; shortened/invented wording is marked in content files with
   `PROPOSED EDIT` comments for the client to review — keep doing that when you write copy that isn't from the old site.
 - Services shown on the home page are the 6 in the sitemap (the brief once said "eight"; not confirmed).

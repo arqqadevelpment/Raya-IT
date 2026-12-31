@@ -1,7 +1,8 @@
+import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Award, Building2, Eye, MapPin, Target, TrendingUp, Users } from "lucide-react";
-import FlagMark from "@/components/FlagMark";
+import { ArrowRight, Award, Building2, Eye, MapPin, Target, TrendingUp, Users, type LucideIcon } from "lucide-react";
+import CardFill from "@/components/CardFill";
 import PageHero from "@/components/PageHero";
 import { JourneyTimeline, RegionNetwork } from "@/components/AboutVisuals";
 import {
@@ -56,6 +57,51 @@ const sections = [
   { id: "regional-presence", label: "Regional Presence" },
 ];
 
+// See-through glass card matching the home page Solutions cards: the page gradient shows through, with a
+// light blue tint so the cards still stand out on the pale part of the page.
+const glassCard =
+  "group relative overflow-hidden rounded-xl border bg-gradient-to-br from-white/50 via-[#b9d6ff]/30 to-[#5b96f5]/30 text-navy backdrop-blur-xl backdrop-saturate-150 transition-[transform,box-shadow] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:shadow-[0_22px_36px_-18px_rgba(0,23,128,0.6)]";
+
+// Edge of the glass: white on Vision / Mission, soft sky blue on Key Facts.
+const whiteEdge =
+  "border-white/60 shadow-[0_22px_30px_-30px_rgba(0,23,128,0.6),inset_0_1px_0_rgba(255,255,255,0.9),inset_0_0_28px_rgba(255,255,255,0.25)]";
+const skyEdge =
+  "border-sky/60 shadow-[0_22px_30px_-30px_rgba(0,23,128,0.6),inset_0_1px_0_rgba(255,255,255,0.3),inset_0_0_28px_rgba(255,255,255,0.12)]";
+
+function CardRule() {
+  return (
+    <span
+      aria-hidden="true"
+      className="relative mt-5 block h-px bg-navy/15 transition-colors duration-300 group-hover:bg-white/35"
+    />
+  );
+}
+
+function FactCard({ Icon, label, children }: { Icon: LucideIcon; label: string; children: ReactNode }) {
+  return (
+    <div className={`${glassCard} ${skyEdge} flex flex-col p-6`}>
+      <dt className="relative z-10 order-2 mt-4 text-sm leading-snug text-ink/80 transition-colors duration-300 group-hover:text-white/85">
+        {label}
+      </dt>
+      <dd className="order-1 flex flex-1 flex-col">
+        <CardFill />
+        <Icon
+          size={36}
+          strokeWidth={1.5}
+          aria-hidden="true"
+          className="relative text-electric transition-colors duration-300 group-hover:text-white"
+        />
+        <span className="relative mt-8 block font-bold tracking-tight text-navy transition-colors duration-300 group-hover:text-white">
+          {children}
+        </span>
+        <span className="mt-auto block">
+          <CardRule />
+        </span>
+      </dd>
+    </div>
+  );
+}
+
 export default function AboutPage() {
   return (
     <>
@@ -66,18 +112,21 @@ export default function AboutPage() {
         video="/about-hero.mp4"
       />
 
-      <nav aria-label="On this page" className="sticky top-[148px] z-30 border-b border-mist bg-white">
+      <nav aria-label="On this page" className="sticky top-[100px] z-30 border-b border-white/10 bg-navy/85 backdrop-blur-xl">
         <Container className="flex gap-6 overflow-x-auto py-3 text-sm font-medium">
           {sections.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="whitespace-nowrap text-navy hover:text-electric">
+            <a key={s.id} href={`#${s.id}`} className="whitespace-nowrap text-white/80 hover:text-white">
               {s.label}
             </a>
           ))}
         </Container>
       </nav>
 
+      {/* From here to the footer the page is one continuous gradient (white, light blue, mid-blue, navy), like
+          the home page: each section starts on the exact colour the one above ends with. */}
+
       {/* Overview */}
-      <section className="bg-white py-20 sm:py-28">
+      <section className="bg-gradient-to-b from-white to-[#eaf3fd] py-20 sm:py-28">
         <Container>
           <ScrollWords
             text={statement}
@@ -94,12 +143,13 @@ export default function AboutPage() {
       </section>
 
       {/* Mission & Vision */}
-      <section id="mission-vision" className="scroll-mt-48 bg-deep py-24 text-white sm:py-32">
+      <section id="mission-vision" className="relative -mt-0.5 scroll-mt-36 bg-gradient-to-b from-[#eaf3fd] to-[#d2e4f8] py-20 sm:py-24">
         <Container>
           <SplitHeading
             text="Mission & Vision"
             accent="Vision"
-            className="text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl"
+            accentClassName="text-electric"
+            className="text-4xl font-bold leading-[1.1] tracking-tight text-navy sm:text-5xl"
           />
           <div className="mt-12 grid gap-5 md:grid-cols-2">
             {[
@@ -107,21 +157,21 @@ export default function AboutPage() {
               { Icon: Target, label: "Mission", text: mission },
             ].map(({ Icon, label, text }, i) => (
               <Reveal key={label} delay={0.12 * i} className="h-full">
-                {/* Hover: lifts and a brand-blue fill sweeps up from the bottom, like the Solutions cards. */}
-                <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-8 transition-[transform,box-shadow] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:shadow-[0_28px_60px_-24px_rgba(1,101,232,0.65)] sm:p-10">
-                  <span
+                <div className={`${glassCard} ${whiteEdge} h-full p-8 sm:p-10`}>
+                  <CardFill />
+                  <Icon
+                    size={36}
+                    strokeWidth={1.5}
                     aria-hidden="true"
-                    className="absolute inset-0 origin-bottom scale-y-0 bg-gradient-to-br from-electric to-navy transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100"
-                  >
-                    <FlagMark className="absolute bottom-5 right-5 h-36 w-36 text-white/10" />
-                  </span>
-                  <span className="relative grid h-14 w-14 place-items-center rounded-2xl border border-white/25 bg-white/15 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-md transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-105">
-                    <Icon size={26} strokeWidth={1.6} aria-hidden="true" />
-                  </span>
-                  <h3 className="relative mt-8 text-sm font-semibold uppercase tracking-[0.16em] text-sky transition-colors duration-300 group-hover:text-white/80">
+                    className="relative text-electric transition-colors duration-300 group-hover:text-white"
+                  />
+                  <h3 className="relative mt-6 text-2xl font-normal leading-snug tracking-tight text-navy transition-colors duration-300 group-hover:text-white">
                     {label}
                   </h3>
-                  <p className="relative mt-4 text-2xl font-medium leading-snug sm:text-[1.7rem]">{text}</p>
+                  <CardRule />
+                  <p className="relative mt-5 text-lg leading-relaxed text-ink/80 transition-colors duration-300 group-hover:text-white/90 sm:text-xl">
+                    {text}
+                  </p>
                 </div>
               </Reveal>
             ))}
@@ -130,7 +180,7 @@ export default function AboutPage() {
       </section>
 
       {/* Our Journey */}
-      <section id="our-journey" className="scroll-mt-48 bg-surface py-24 sm:py-32">
+      <section id="our-journey" className="relative -mt-0.5 scroll-mt-36 bg-gradient-to-b from-[#d2e4f8] to-[#a9cbf1] py-20 sm:py-24">
         <Container>
           <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-start">
             <SplitHeading
@@ -140,7 +190,7 @@ export default function AboutPage() {
               className="text-4xl font-bold leading-[1.1] tracking-tight text-navy sm:text-5xl"
             />
             <Reveal delay={0.15}>
-              <p className="text-lg leading-relaxed text-ink/70">{offering}</p>
+              <p className="text-lg leading-relaxed text-ink/80">{offering}</p>
             </Reveal>
           </div>
           <JourneyTimeline />
@@ -148,48 +198,39 @@ export default function AboutPage() {
       </section>
 
       {/* Key Facts */}
-      <section id="key-facts" className="scroll-mt-48 bg-white py-24 sm:py-32">
+      <section id="key-facts" className="relative -mt-0.5 scroll-mt-36 bg-[linear-gradient(to_bottom,#a9cbf1_0%,#8fb8eb_30%,#6a9ade_65%,#4a7fcc_100%)] py-20 sm:py-24">
         <Container>
           <SplitHeading
             text="Key Facts"
             accent="Facts"
-            accentClassName="text-electric"
+            accentClassName="text-navy"
             className="text-4xl font-bold leading-[1.1] tracking-tight text-navy sm:text-5xl"
           />
           <Reveal className="mt-12">
-            {/* White cards; a blue fill sweeps up on hover and the numbers count up on scroll */}
+            {/* Same glass cards; the numbers count up on scroll */}
             <dl className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
               {facts.map(({ Icon, ...f }) => (
-                <div key={f.label} className="group relative flex flex-col rounded-2xl border border-mist bg-white p-6 shadow-[0_10px_30px_-18px_rgba(0,23,128,0.35)] transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1.5 hover:border-electric/60 hover:shadow-[0_26px_44px_-14px_rgba(1,101,232,0.55),0_10px_24px_-10px_rgba(1,101,232,0.3)]">
-                  <span className="relative flex size-10 items-center justify-start text-electric transition-transform duration-500 group-hover:scale-110">
-                    <Icon size={36} strokeWidth={1.5} aria-hidden="true" />
-                  </span>
-                  <dd className="relative order-1 mt-8 text-4xl font-bold tracking-tight text-navy transition-colors duration-500">
+                <FactCard key={f.label} Icon={Icon} label={f.label}>
+                  <span className="text-4xl">
                     <Counter to={f.to} suffix={f.suffix} decimals={f.decimals} />
-                  </dd>
-                  <dt className="relative order-2 mt-3 text-sm leading-snug text-ink/65 transition-colors duration-500">{f.label}</dt>
-                </div>
+                  </span>
+                </FactCard>
               ))}
-              <div className="group relative flex flex-col rounded-2xl border border-mist bg-white p-6 shadow-[0_10px_30px_-18px_rgba(0,23,128,0.35)] transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1.5 hover:border-electric/60 hover:shadow-[0_26px_44px_-14px_rgba(1,101,232,0.55),0_10px_24px_-10px_rgba(1,101,232,0.3)]">
-                <span className="relative flex size-10 items-center justify-start text-electric transition-transform duration-500 group-hover:scale-110">
-                  <MapPin size={36} strokeWidth={1.5} aria-hidden="true" />
-                </span>
-                <dd className="relative order-1 mt-8 text-2xl font-bold leading-snug tracking-tight text-navy transition-colors duration-500">
-                  Egypt, Saudi Arabia &amp; GCC
-                </dd>
-                <dt className="relative order-2 mt-3 text-sm leading-snug text-ink/65 transition-colors duration-500">Geo Coverage</dt>
-              </div>
+              <FactCard Icon={MapPin} label="Geo Coverage">
+                <span className="text-2xl leading-snug">Egypt, Saudi Arabia &amp; GCC</span>
+              </FactCard>
             </dl>
           </Reveal>
         </Container>
       </section>
 
       {/* Regional Presence */}
-      <section id="regional-presence" className="scroll-mt-48 bg-deep py-24 text-white sm:py-32">
+      <section id="regional-presence" className="relative -mt-0.5 scroll-mt-36 bg-[linear-gradient(to_bottom,#4a7fcc_0%,#3c71c2_8%,#2c61b7_16%,#1c4ca9_26%,#0e369a_38%,#05228a_52%,#001578_68%,#001161_84%,#000e52_100%)] py-24 text-white sm:py-32">
         <Container>
           <SplitHeading
             text="Regional Presence"
             accent="Presence"
+            accentClassName="text-white"
             className="text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl"
           />
           <div className="mt-12 grid items-center gap-12 lg:grid-cols-[1.5fr_1fr]">
@@ -199,12 +240,12 @@ export default function AboutPage() {
               </div>
             </Reveal>
             <div>
-              <ul className="divide-y divide-white/10 border-y border-white/10">
+              <ul className="divide-y divide-white/20 border-y border-white/20">
                 {offices.map((o, i) => (
                   <Reveal key={o.name} delay={0.06 * i}>
                     <li className="flex items-baseline justify-between gap-4 py-4">
                       <span className="font-semibold">{o.name}</span>
-                      <span className="text-right text-sm text-white/65">{o.place}</span>
+                      <span className="text-right text-sm text-white/80">{o.place}</span>
                     </li>
                   </Reveal>
                 ))}
